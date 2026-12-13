@@ -11,20 +11,22 @@ namespace graphics::opengl
     using GLsizei    = std::int32_t;
     using GLuint     = std::uint32_t;
     using GLfloat    = float;
-    using GLclampf   = float;
     using GLsizeiptr = std::ptrdiff_t;
     using GLintptr   = std::ptrdiff_t;
 
-    constexpr GLboolean GL_FALSE = 0;
-    constexpr GLboolean GL_TRUE  = 1;
+    // TODO rename all the macros without GL_ and with small letters snake_case
+
+    constexpr GLboolean GL_FALSE = 0; // TODO use directly 0?
+    constexpr GLboolean GL_TRUE  = 1; // TODO use directly 1?
 
     constexpr GLbitfield GL_DEPTH_BUFFER_BIT   = 0x00000100;
     constexpr GLbitfield GL_STENCIL_BUFFER_BIT = 0x00000400;
     constexpr GLbitfield GL_COLOR_BUFFER_BIT   = 0x00004000;
 
+    constexpr GLenum GL_LINES     = 0x0001,
+                     GL_TRIANGLES = 0x0004;
+
     constexpr GLenum GL_NONE                   = 0x0000;
-    constexpr GLenum GL_LINES                  = 0x0001;
-    constexpr GLenum GL_TRIANGLES              = 0x0004;
     constexpr GLenum GL_LEQUAL                 = 0x0203;
     constexpr GLenum GL_SRC_ALPHA              = 0x0302;
     constexpr GLenum GL_ONE_MINUS_SRC_ALPHA    = 0x0303;
