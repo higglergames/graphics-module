@@ -1,2 +1,1 @@
-# graphics-module
-Graphics Module
+# Graphics Module
