@@ -8,9 +8,9 @@ namespace graphics::opengl
     using GLubyte    = std::uint8_t;
     using GLchar     = char;
     using GLint      = std::int32_t;
-    using GLsizei    = std::int32_t;
+    using GLsize     = std::int32_t;
     using GLuint     = std::uint32_t;
     using GLfloat    = float;
-    using GLsizeiptr = std::ptrdiff_t;
+    using GLsizeptr  = std::ptrdiff_t;
     using GLintptr   = std::ptrdiff_t;
 }
