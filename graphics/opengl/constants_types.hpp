@@ -11,6 +11,6 @@ namespace graphics::opengl
     using GLsize     = std::int32_t;
     using GLuint     = std::uint32_t;
     using GLfloat    = float;
-    using GLsizeptr  = std::ptrdiff_t;
-    using GLintptr   = std::ptrdiff_t;
+    using GLintptr   = std::intptr_t;
+    using GLsizeptr  = std::intptr_t;
 }
