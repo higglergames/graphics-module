@@ -10,7 +10,6 @@ namespace graphics::opengl
     using PFNGLDISABLEPROC = void(APIENTRY*)(GLenum capability);
     inline PFNGLDISABLEPROC glDisable;
 
-    // TODO maybe use the newer one? we have it in the other project
-    using PFNGLBLENDFUNCPROC = void(APIENTRY*)(GLenum source_factor, GLenum destination_factor);
-    inline PFNGLBLENDFUNCPROC glBlendFunc;
+    using PFNGLBLENDFUNCSEPARATEPROC = void(APIENTRY*)(GLenum source_rgb, GLenum destination_rgb, GLenum source_alpha, GLenum destination_alpha);
+    inline PFNGLBLENDFUNCSEPARATEPROC glBlendFuncSeparate;
 }

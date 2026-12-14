@@ -9,6 +9,7 @@ namespace graphics::opengl
     inline constexpr GLenum GL_LINES                  = 0x0001;
     inline constexpr GLenum GL_TRIANGLES              = 0x0004;
 
+    inline constexpr GLenum GL_ONE                    = 1;
     inline constexpr GLenum GL_NONE                   = 0x0000;
     inline constexpr GLenum GL_LEQUAL                 = 0x0203;
     inline constexpr GLenum GL_SRC_ALPHA              = 0x0302;
