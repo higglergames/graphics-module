@@ -10,6 +10,6 @@ namespace graphics::opengl
     using PFNGLDISABLEPROC = void(APIENTRY*)(GLenum capability);
     inline PFNGLDISABLEPROC glDisable;
 
-    using PFNGLBLENDFUNCSEPARATEPROC = void(APIENTRY*)(GLenum source_rgb, GLenum destination_rgb, GLenum source_alpha, GLenum destination_alpha);
+    using PFNGLBLENDFUNCSEPARATEPROC = void(APIENTRY*)(GLenum src_rgb, GLenum dst_rgb, GLenum src_alpha, GLenum dst_alpha);
     inline PFNGLBLENDFUNCSEPARATEPROC glBlendFuncSeparate;
 }
