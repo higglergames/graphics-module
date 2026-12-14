@@ -1,30 +1,13 @@
 #pragma once
 
+#include "constants_types.hpp"
+
 namespace graphics::opengl
 {
-    using GLenum     = std::uint32_t;
-    using GLbitfield = std::uint32_t;
-    using GLboolean  = std::uint8_t;
-    using GLubyte    = std::uint8_t;
-    using GLchar     = char;
-    using GLint      = std::int32_t;
-    using GLsizei    = std::int32_t;
-    using GLuint     = std::uint32_t;
-    using GLfloat    = float;
-    using GLsizeiptr = std::ptrdiff_t;
-    using GLintptr   = std::ptrdiff_t;
-
     // TODO rename all the macros without GL_ and with small letters snake_case
 
-    inline constexpr GLboolean GL_FALSE = 0; // TODO use directly 0?
-    inline constexpr GLboolean GL_TRUE  = 1; // TODO use directly 1?
-
-    inline constexpr GLbitfield GL_DEPTH_BUFFER_BIT   = 0x00000100;
-    inline constexpr GLbitfield GL_STENCIL_BUFFER_BIT = 0x00000400;
-    inline constexpr GLbitfield GL_COLOR_BUFFER_BIT   = 0x00004000;
-
-    inline constexpr GLenum GL_LINES     = 0x0001,
-                            GL_TRIANGLES = 0x0004;
+    inline constexpr GLenum GL_LINES                  = 0x0001;
+    inline constexpr GLenum GL_TRIANGLES              = 0x0004;
 
     inline constexpr GLenum GL_NONE                   = 0x0000;
     inline constexpr GLenum GL_LEQUAL                 = 0x0203;
@@ -115,4 +98,11 @@ namespace graphics::opengl
     inline constexpr GLenum GL_DEBUG_SEVERITY_LOW                        = 0x9148;
     inline constexpr GLenum GL_DEBUG_OUTPUT                              = 0x92E0;
     inline constexpr GLenum GL_CONTEXT_FLAG_DEBUG_BIT                    = 0x00000002;
+
+    inline constexpr GLbitfield GL_DEPTH_BUFFER_BIT   = 0x00000100;
+    inline constexpr GLbitfield GL_STENCIL_BUFFER_BIT = 0x00000400;
+    inline constexpr GLbitfield GL_COLOR_BUFFER_BIT   = 0x00004000;
+
+    inline constexpr GLboolean GL_FALSE = 0; // TODO use directly 0?
+    inline constexpr GLboolean GL_TRUE  = 1; // TODO use directly 1?
 }
