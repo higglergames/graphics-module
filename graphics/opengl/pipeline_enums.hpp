@@ -11,4 +11,11 @@ namespace graphics::opengl
         depth_test       = GL_DEPTH_TEST,
         framebuffer_srgb = GL_FRAMEBUFFER_SRGB
     };
+
+    enum class pipeline_blend_factor : GLenum
+    {
+        one                 = GL_ONE,
+        src_alpha           = GL_SRC_ALPHA,
+        one_minus_src_alpha = GL_ONE_MINUS_SRC_ALPHA
+    };
 }

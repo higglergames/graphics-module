@@ -18,7 +18,12 @@ namespace graphics::opengl
             glDisable(std::to_underlying(option));
         }
 
-        // TODO add a function for blendfunc as well
+        static void blend_function(const pipeline_blend_factor color_source, const pipeline_blend_factor color_destination,
+                                   const pipeline_blend_factor alpha_source, const pipeline_blend_factor alpha_destination)
+        {
+            glBlendFuncSeparate(std::to_underlying(color_source), std::to_underlying(color_destination),
+                                std::to_underlying(alpha_source), std::to_underlying(alpha_destination));
+        }
 
         Pipeline() = delete;
     };
