@@ -4,8 +4,6 @@
 
 namespace graphics::opengl
 {
-    // TODO rename all the macros without GL_ and with small letters snake_case
-
     inline constexpr GLenum GL_LINES                  = 0x0001;
     inline constexpr GLenum GL_TRIANGLES              = 0x0004;
 
@@ -104,6 +102,6 @@ namespace graphics::opengl
     inline constexpr GLbitfield GL_STENCIL_BUFFER_BIT = 0x00000400;
     inline constexpr GLbitfield GL_COLOR_BUFFER_BIT   = 0x00004000;
 
-    inline constexpr GLboolean GL_FALSE = 0; // TODO use directly 0?
-    inline constexpr GLboolean GL_TRUE  = 1; // TODO use directly 1?
+    inline constexpr GLboolean  GL_FALSE = 0;
+    inline constexpr GLboolean  GL_TRUE  = 1;
 }
