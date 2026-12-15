@@ -25,6 +25,11 @@ namespace graphics::opengl
                                 std::to_underlying(alpha_src), std::to_underlying(alpha_dst));
         }
 
+        static void depth_mask(const bool enable)
+        {
+            glDepthMask(enable ? GL_TRUE : GL_FALSE);
+        }
+
         Pipeline() = delete;
     };
 }

@@ -12,4 +12,7 @@ namespace graphics::opengl
 
     using PFNGLBLENDFUNCSEPARATEPROC = void(APIENTRY*)(GLenum src_rgb, GLenum dst_rgb, GLenum src_alpha, GLenum dst_alpha);
     inline PFNGLBLENDFUNCSEPARATEPROC glBlendFuncSeparate;
+
+    using PFNGLDEPTHMASKPROC = void(APIENTRY*)(GLboolean flag);
+    inline PFNGLDEPTHMASKPROC glDepthMask;
 }

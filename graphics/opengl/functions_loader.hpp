@@ -33,7 +33,7 @@ namespace graphics::opengl
 
             if (const auto value = reinterpret_cast<std::intptr_t>(address); value >= -1 && value <= 3)
             {
-                throw std::runtime_error(std::format("failed to load OpenGL function {} from the driver", name));
+                throw std::runtime_error(std::format("failed to load function {} from driver", name));
             }
 
             return function_address { address };
