@@ -19,10 +19,10 @@ namespace graphics::opengl
 
             const auto opengl32 = GetModuleHandleW(L"opengl32.dll");
 
-            glClear      = FunctionLoader::load_from_dll(opengl32, "glClear");
-            glClearColor = FunctionLoader::load_from_dll(opengl32, "glClearColor");
+            glClear      = FunctionLoader::from_dll(opengl32, "glClear");
+            glClearColor = FunctionLoader::from_dll(opengl32, "glClearColor");
 
-            glDepthMask  = FunctionLoader::load_from_dll(opengl32, "glDepthMask");
+            glDepthMask  = FunctionLoader::from_dll(opengl32, "glDepthMask");
         }
 
         Functions() = delete;

@@ -8,7 +8,7 @@ namespace graphics::opengl
     struct function_address
     {
         template <function_pointer Function>
-        operator Function() const
+                          operator Function() const
         {
             return reinterpret_cast<Function>(address);
         }
