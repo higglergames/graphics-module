@@ -2,15 +2,15 @@
 
 namespace graphics::opengl
 {
-    template <typename Type>
-    concept function_pointer = std::is_pointer_v<Type> && std::is_function_v<std::remove_pointer_t<Type>>;
+    template <typename type>
+    concept function_pointer = std::is_pointer_v<type> && std::is_function_v<std::remove_pointer_t<type>>;
 
     struct function_address
     {
-        template <function_pointer Function>
-                          operator Function() const
+        template <function_pointer function>
+                          operator function() const
         {
-            return reinterpret_cast<Function>(address);
+            return reinterpret_cast<function>(address);
         }
 
         PROC address;
