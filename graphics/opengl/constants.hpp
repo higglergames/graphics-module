@@ -4,8 +4,16 @@
 
 namespace graphics::opengl
 {
-    inline constexpr GLenum GL_LINES                  = 0x0001;
-    inline constexpr GLenum GL_TRIANGLES              = 0x0004;
+    inline constexpr GLenum GL_LINES                   = 0x0001;
+    inline constexpr GLenum GL_TRIANGLES               = 0x0004;
+
+    inline constexpr GLbitfield GL_DYNAMIC_STORAGE_BIT = 0x00000100;
+
+    inline constexpr GLbitfield GL_DEPTH_BUFFER_BIT    = 0x00000100;
+    inline constexpr GLbitfield GL_STENCIL_BUFFER_BIT  = 0x00000400;
+    inline constexpr GLbitfield GL_COLOR_BUFFER_BIT    = 0x00004000;
+
+    // TODO verify the constants below.
 
     inline constexpr GLenum GL_ONE                    = 1;
     inline constexpr GLenum GL_NONE                   = 0x0000;
@@ -38,7 +46,6 @@ namespace graphics::opengl
     inline constexpr GLenum GL_RGB8                   = 0x8051;
     inline constexpr GLenum GL_RGBA8                  = 0x8058;
 
-    inline constexpr GLenum GL_DYNAMIC_STORAGE_BIT                       = 0x0100;
     inline constexpr GLenum GL_SAMPLE_BUFFERS                            = 0x80A8;
     inline constexpr GLenum GL_SAMPLES                                   = 0x80A9;
     inline constexpr GLenum GL_CLAMP_TO_EDGE                             = 0x812F;
@@ -97,10 +104,6 @@ namespace graphics::opengl
     inline constexpr GLenum GL_DEBUG_SEVERITY_LOW                        = 0x9148;
     inline constexpr GLenum GL_DEBUG_OUTPUT                              = 0x92E0;
     inline constexpr GLenum GL_CONTEXT_FLAG_DEBUG_BIT                    = 0x00000002;
-
-    inline constexpr GLbitfield GL_DEPTH_BUFFER_BIT   = 0x00000100;
-    inline constexpr GLbitfield GL_STENCIL_BUFFER_BIT = 0x00000400;
-    inline constexpr GLbitfield GL_COLOR_BUFFER_BIT   = 0x00004000;
 
     inline constexpr GLboolean  GL_FALSE = 0;
     inline constexpr GLboolean  GL_TRUE  = 1;

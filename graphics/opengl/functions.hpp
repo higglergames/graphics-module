@@ -1,5 +1,6 @@
 #pragma once
 
+#include "buffer_functions.hpp"
 #include "commands_functions.hpp"
 #include "pipeline_functions.hpp"
 
@@ -15,6 +16,11 @@ namespace graphics::opengl
         {
             // INFO without a current context the driver has no functions to give.
             assert(wglGetCurrentContext() != nullptr);
+
+            glCreateBuffers      = load_from_driver<PFNGLCREATEBUFFERSPROC>("glCreateBuffers");
+            glDeleteBuffers      = load_from_driver<PFNGLDELETEBUFFERSPROC>("glDeleteBuffers");
+            glNamedBufferStorage = load_from_driver<PFNGLNAMEDBUFFERSTORAGEPROC>("glNamedBufferStorage");
+            glNamedBufferSubData = load_from_driver<PFNGLNAMEDBUFFERSUBDATAPROC>("glNamedBufferSubData");
 
             const auto opengl32 = GetModuleHandleW(L"opengl32.dll");
 
