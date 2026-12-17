@@ -20,8 +20,7 @@ namespace graphics::opengl
 
     protected:
          Object() = default;
-        ~Object()
-        {
+        ~Object() {
             // INFO destroy must be called before the object goes away, or its OpenGL object leaks.
             assert(_handle == 0);
         }
