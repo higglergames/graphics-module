@@ -15,4 +15,7 @@ namespace graphics::opengl
 
     using PFNGLNAMEDBUFFERSUBDATAPROC = void(APIENTRY*)(GLuint buffer, GLintptr offset, GLsizeptr size, const void* data);
     inline PFNGLNAMEDBUFFERSUBDATAPROC glNamedBufferSubData;
+
+    using PFNGLBINDBUFFERBASEPROC = void(APIENTRY*)(GLenum target, GLuint index, GLuint buffer);
+    inline PFNGLBINDBUFFERBASEPROC glBindBufferBase;
 }

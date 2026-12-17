@@ -7,6 +7,8 @@ namespace graphics::opengl
     inline constexpr GLenum GL_LINES                   = 0x0001;
     inline constexpr GLenum GL_TRIANGLES               = 0x0004;
 
+    inline constexpr GLenum GL_UNIFORM_BUFFER          = 0x8A11;
+
     inline constexpr GLbitfield GL_DYNAMIC_STORAGE_BIT = 0x00000100;
 
     inline constexpr GLbitfield GL_DEPTH_BUFFER_BIT    = 0x00000100;
@@ -77,7 +79,6 @@ namespace graphics::opengl
     inline constexpr GLenum GL_TEXTURE_COMPARE_FUNC                      = 0x884D;
     inline constexpr GLenum GL_COMPARE_REF_TO_TEXTURE                    = 0x884E;
     inline constexpr GLenum GL_DEPTH24_STENCIL8                          = 0x88F0;
-    inline constexpr GLenum GL_UNIFORM_BUFFER                            = 0x8A11;
     inline constexpr GLenum GL_FRAGMENT_SHADER                           = 0x8B30;
     inline constexpr GLenum GL_VERTEX_SHADER                             = 0x8B31;
     inline constexpr GLenum GL_COMPILE_STATUS                            = 0x8B81;
