@@ -9,6 +9,9 @@ namespace graphics::opengl
 
     inline constexpr GLenum GL_UNIFORM_BUFFER          = 0x8A11;
 
+    inline constexpr GLenum GL_UNSIGNED_INT            = 0x1405;
+    inline constexpr GLenum GL_FLOAT                   = 0x1406;
+
     inline constexpr GLbitfield GL_DYNAMIC_STORAGE_BIT = 0x00000100;
 
     inline constexpr GLbitfield GL_DEPTH_BUFFER_BIT    = 0x00000100;
@@ -29,8 +32,6 @@ namespace graphics::opengl
     inline constexpr GLenum GL_TEXTURE_2D             = 0x0DE1;
     inline constexpr GLenum GL_DONT_CARE              = 0x1100;
     inline constexpr GLenum GL_UNSIGNED_BYTE          = 0x1401;
-    inline constexpr GLenum GL_UNSIGNED_INT           = 0x1405;
-    inline constexpr GLenum GL_FLOAT                  = 0x1406;
     inline constexpr GLenum GL_RED                    = 0x1903;
     inline constexpr GLenum GL_RGB                    = 0x1907;
     inline constexpr GLenum GL_RGBA                   = 0x1908;
