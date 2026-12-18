@@ -1,6 +1,8 @@
 #pragma once
 
 #include "buffer_functions.hpp"
+#include "vertex_array_functions.hpp"
+
 #include "commands_functions.hpp"
 #include "pipeline_functions.hpp"
 
@@ -22,6 +24,15 @@ namespace graphics::opengl
             glNamedBufferStorage = load_from_driver<PFNGLNAMEDBUFFERSTORAGEPROC>("glNamedBufferStorage");
             glNamedBufferSubData = load_from_driver<PFNGLNAMEDBUFFERSUBDATAPROC>("glNamedBufferSubData");
             glBindBufferBase     = load_from_driver<PFNGLBINDBUFFERBASEPROC>("glBindBufferBase");
+
+            glCreateVertexArrays       = load_from_driver<PFNGLCREATEVERTEXARRAYSPROC>("glCreateVertexArrays");
+            glDeleteVertexArrays       = load_from_driver<PFNGLDELETEVERTEXARRAYSPROC>("glDeleteVertexArrays");
+            glVertexArrayAttribFormat  = load_from_driver<PFNGLVERTEXARRAYATTRIBFORMATPROC>("glVertexArrayAttribFormat");
+            glVertexArrayAttribBinding = load_from_driver<PFNGLVERTEXARRAYATTRIBBINDINGPROC>("glVertexArrayAttribBinding");
+            glEnableVertexArrayAttrib  = load_from_driver<PFNGLENABLEVERTEXARRAYATTRIBPROC>("glEnableVertexArrayAttrib");
+            glVertexArrayVertexBuffer  = load_from_driver<PFNGLVERTEXARRAYVERTEXBUFFERPROC>("glVertexArrayVertexBuffer");
+            glVertexArrayElementBuffer = load_from_driver<PFNGLVERTEXARRAYELEMENTBUFFERPROC>("glVertexArrayElementBuffer");
+            glBindVertexArray          = load_from_driver<PFNGLBINDVERTEXARRAYPROC>("glBindVertexArray");
 
             const auto opengl32 = GetModuleHandleW(L"opengl32.dll");
 
