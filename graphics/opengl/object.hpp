@@ -13,7 +13,7 @@ namespace graphics::opengl
         virtual void  create()       noexcept = 0;
         virtual void destroy() const noexcept = 0;
 
-        [[nodiscard]] GLuint handle() const
+        [[nodiscard]] GLuint handle() const noexcept
         {
             return _handle;
         }
