@@ -10,16 +10,14 @@ namespace graphics::opengl
     class Buffer final : public Object
     {
     public:
-        void create() override
+        void create() noexcept override
         {
             glCreateBuffers(1, &_handle);
         }
 
-        void destroy() override
+        void destroy() const noexcept override
         {
             glDeleteBuffers(1, &_handle);
-
-            _handle = 0;
         }
 
         void storage(const std::span<const std::byte> buffer, const buffer_storage storage) const
