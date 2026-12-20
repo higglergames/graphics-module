@@ -37,6 +37,8 @@ namespace graphics::opengl
 
             glBlendFuncSeparate        = load_from_driver<PFNGLBLENDFUNCSEPARATEPROC>("glBlendFuncSeparate");
 
+            glDrawElementsInstancedBaseInstance = load_from_driver<PFNGLDRAWELEMENTSINSTANCEDBASEINSTANCEPROC>("glDrawElementsInstancedBaseInstance");
+
             const auto opengl32 = GetModuleHandleW(L"opengl32.dll");
 
             glClear        = load_from_dll<PFNGLCLEARPROC>(opengl32, "glClear");

@@ -16,6 +16,9 @@ namespace graphics::opengl
      using PFNGLDRAWELEMENTSPROC = void(APIENTRY*)(GLenum mode, GLsize count, GLenum type, const void* indices);
      inline PFNGLDRAWELEMENTSPROC glDrawElements;
 
+     using PFNGLDRAWELEMENTSINSTANCEDBASEINSTANCEPROC = void(APIENTRY*)(GLenum mode, GLsize count, GLenum type, const void* indices, GLsize instance_count, GLuint base_instance);
+     inline PFNGLDRAWELEMENTSINSTANCEDBASEINSTANCEPROC glDrawElementsInstancedBaseInstance;
+
      using PFNGLVIEWPORTPROC = void(APIENTRY*)(GLint x, GLint y, GLsize width, GLsize height);
      inline PFNGLVIEWPORTPROC glViewport;
 }
