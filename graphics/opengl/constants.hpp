@@ -17,6 +17,13 @@ namespace graphics::opengl
     inline constexpr GLenum GL_CONTEXT_FLAGS                   = 0x821E;
     inline constexpr GLenum GL_UNIFORM_BUFFER_OFFSET_ALIGNMENT = 0x8A34;
 
+    inline constexpr GLenum GL_DEBUG_OUTPUT                    = 0x92E0;
+    inline constexpr GLenum GL_DEBUG_OUTPUT_SYNCHRONOUS        = 0x8242;
+    inline constexpr GLenum GL_FRAMEBUFFER_SRGB                = 0x8DB9;
+    inline constexpr GLenum GL_DEPTH_TEST                      = 0x0B71;
+    inline constexpr GLenum GL_CULL_FACE                       = 0x0B44;
+    inline constexpr GLenum GL_BLEND                           = 0x0BE2;
+
     inline constexpr GLbitfield GL_DYNAMIC_STORAGE_BIT         = 0x00000100;
 
     inline constexpr GLbitfield GL_DEPTH_BUFFER_BIT            = 0x00000100;
@@ -30,9 +37,6 @@ namespace graphics::opengl
     inline constexpr GLenum GL_LEQUAL                 = 0x0203;
     inline constexpr GLenum GL_SRC_ALPHA              = 0x0302;
     inline constexpr GLenum GL_ONE_MINUS_SRC_ALPHA    = 0x0303;
-    inline constexpr GLenum GL_CULL_FACE              = 0x0B44;
-    inline constexpr GLenum GL_DEPTH_TEST             = 0x0B71;
-    inline constexpr GLenum GL_BLEND                  = 0x0BE2;
     inline constexpr GLenum GL_UNPACK_ALIGNMENT       = 0x0CF5;
     inline constexpr GLenum GL_TEXTURE_2D             = 0x0DE1;
     inline constexpr GLenum GL_DONT_CARE              = 0x1100;
@@ -60,7 +64,6 @@ namespace graphics::opengl
     inline constexpr GLenum GL_FRAMEBUFFER_UNDEFINED                     = 0x8219;
     inline constexpr GLenum GL_DEPTH_STENCIL_ATTACHMENT                  = 0x821A;
     inline constexpr GLenum GL_R8                                        = 0x8229;
-    inline constexpr GLenum GL_DEBUG_OUTPUT_SYNCHRONOUS                  = 0x8242;
     inline constexpr GLenum GL_DEBUG_SOURCE_API                          = 0x8246;
     inline constexpr GLenum GL_DEBUG_SOURCE_WINDOW_SYSTEM                = 0x8247;
     inline constexpr GLenum GL_DEBUG_SOURCE_SHADER_COMPILER              = 0x8248;
@@ -103,13 +106,11 @@ namespace graphics::opengl
     inline constexpr GLenum GL_RENDERBUFFER                              = 0x8D41;
     inline constexpr GLenum GL_FRAMEBUFFER_INCOMPLETE_MULTISAMPLE        = 0x8D56;
     inline constexpr GLenum GL_FRAMEBUFFER_INCOMPLETE_LAYER_TARGETS      = 0x8DA8;
-    inline constexpr GLenum GL_FRAMEBUFFER_SRGB                          = 0x8DB9;
     inline constexpr GLenum GL_DEBUG_SEVERITY_HIGH                       = 0x9146;
     inline constexpr GLenum GL_DEBUG_SEVERITY_MEDIUM                     = 0x9147;
     inline constexpr GLenum GL_DEBUG_SEVERITY_LOW                        = 0x9148;
-    inline constexpr GLenum GL_DEBUG_OUTPUT                              = 0x92E0;
     inline constexpr GLenum GL_CONTEXT_FLAG_DEBUG_BIT                    = 0x00000002;
 
-    inline constexpr GLboolean  GL_FALSE = 0;
-    inline constexpr GLboolean  GL_TRUE  = 1;
+    inline constexpr GLboolean GL_FALSE = 0;
+    inline constexpr GLboolean GL_TRUE  = 1;
 }

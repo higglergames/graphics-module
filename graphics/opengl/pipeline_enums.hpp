@@ -6,10 +6,12 @@ namespace graphics::opengl
 {
     enum class pipeline_option : GLenum
     {
-        blend            = GL_BLEND,
-        cull_face        = GL_CULL_FACE,
-        depth_test       = GL_DEPTH_TEST,
-        framebuffer_srgb = GL_FRAMEBUFFER_SRGB
+        blend                    = GL_BLEND,
+        cull_face                = GL_CULL_FACE,
+        depth_test               = GL_DEPTH_TEST,
+        framebuffer_srgb         = GL_FRAMEBUFFER_SRGB,
+        debug_output             = GL_DEBUG_OUTPUT,
+        debug_output_synchronous = GL_DEBUG_OUTPUT_SYNCHRONOUS
     };
 
     enum class pipeline_blend_factor : GLenum
