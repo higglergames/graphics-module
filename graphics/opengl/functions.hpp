@@ -6,6 +6,8 @@
 #include "commands_functions.hpp"
 #include "pipeline_functions.hpp"
 
+#include "context_functions.hpp"
+
 namespace graphics::opengl
 {
     template <typename type>

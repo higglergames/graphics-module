@@ -7,6 +7,7 @@
 
 namespace graphics::opengl
 {
+    // TODO find a better place for this one
     constexpr GLuint BINDING = 0;
 
     class VertexArray final : public Object
