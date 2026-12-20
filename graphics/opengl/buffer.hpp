@@ -34,5 +34,10 @@ namespace graphics::opengl
         {
             glBindBufferBase(std::to_underlying(target), binding, _handle);
         }
+
+        void bind_range(const buffer_target target, const GLuint binding, const GLintptr offset, const GLsizeptr size) const
+        {
+            glBindBufferRange(std::to_underlying(target), binding, _handle, offset, size);
+        }
     };
 }

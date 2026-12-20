@@ -8,6 +8,7 @@ namespace graphics::opengl
     inline constexpr GLenum GL_TRIANGLES               = 0x0004;
 
     inline constexpr GLenum GL_UNIFORM_BUFFER          = 0x8A11;
+    inline constexpr GLenum GL_SHADER_STORAGE_BUFFER   = 0x90D2;
 
     inline constexpr GLenum GL_UNSIGNED_INT            = 0x1405;
     inline constexpr GLenum GL_FLOAT                   = 0x1406;
@@ -49,6 +50,7 @@ namespace graphics::opengl
     inline constexpr GLenum GL_RGB8                   = 0x8051;
     inline constexpr GLenum GL_RGBA8                  = 0x8058;
 
+    inline constexpr GLenum GL_UNIFORM_BUFFER_OFFSET_ALIGNMENT           = 0x8A34;
     inline constexpr GLenum GL_SAMPLE_BUFFERS                            = 0x80A8;
     inline constexpr GLenum GL_SAMPLES                                   = 0x80A9;
     inline constexpr GLenum GL_CLAMP_TO_EDGE                             = 0x812F;

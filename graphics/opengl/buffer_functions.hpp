@@ -18,4 +18,7 @@ namespace graphics::opengl
 
     using PFNGLBINDBUFFERBASEPROC = void(APIENTRY*)(GLenum target, GLuint index, GLuint buffer);
     inline PFNGLBINDBUFFERBASEPROC glBindBufferBase;
+
+    using PFNGLBINDBUFFERRANGEPROC = void(APIENTRY*)(GLenum target, GLuint index, GLuint buffer, GLintptr offset, GLsizeptr size);
+    inline PFNGLBINDBUFFERRANGEPROC glBindBufferRange;
 }

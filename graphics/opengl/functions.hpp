@@ -24,6 +24,7 @@ namespace graphics::opengl
             glNamedBufferStorage       = load_from_driver<PFNGLNAMEDBUFFERSTORAGEPROC>("glNamedBufferStorage");
             glNamedBufferSubData       = load_from_driver<PFNGLNAMEDBUFFERSUBDATAPROC>("glNamedBufferSubData");
             glBindBufferBase           = load_from_driver<PFNGLBINDBUFFERBASEPROC>("glBindBufferBase");
+            glBindBufferRange          = load_from_driver<PFNGLBINDBUFFERRANGEPROC>("glBindBufferRange");
 
             glCreateVertexArrays       = load_from_driver<PFNGLCREATEVERTEXARRAYSPROC>("glCreateVertexArrays");
             glDeleteVertexArrays       = load_from_driver<PFNGLDELETEVERTEXARRAYSPROC>("glDeleteVertexArrays");
