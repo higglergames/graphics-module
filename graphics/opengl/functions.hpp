@@ -19,11 +19,11 @@ namespace graphics::opengl
             // INFO without a current context the driver has no functions to give.
             assert(wglGetCurrentContext() != nullptr);
 
-            glCreateBuffers      = load_from_driver<PFNGLCREATEBUFFERSPROC>("glCreateBuffers");
-            glDeleteBuffers      = load_from_driver<PFNGLDELETEBUFFERSPROC>("glDeleteBuffers");
-            glNamedBufferStorage = load_from_driver<PFNGLNAMEDBUFFERSTORAGEPROC>("glNamedBufferStorage");
-            glNamedBufferSubData = load_from_driver<PFNGLNAMEDBUFFERSUBDATAPROC>("glNamedBufferSubData");
-            glBindBufferBase     = load_from_driver<PFNGLBINDBUFFERBASEPROC>("glBindBufferBase");
+            glCreateBuffers            = load_from_driver<PFNGLCREATEBUFFERSPROC>("glCreateBuffers");
+            glDeleteBuffers            = load_from_driver<PFNGLDELETEBUFFERSPROC>("glDeleteBuffers");
+            glNamedBufferStorage       = load_from_driver<PFNGLNAMEDBUFFERSTORAGEPROC>("glNamedBufferStorage");
+            glNamedBufferSubData       = load_from_driver<PFNGLNAMEDBUFFERSUBDATAPROC>("glNamedBufferSubData");
+            glBindBufferBase           = load_from_driver<PFNGLBINDBUFFERBASEPROC>("glBindBufferBase");
 
             glCreateVertexArrays       = load_from_driver<PFNGLCREATEVERTEXARRAYSPROC>("glCreateVertexArrays");
             glDeleteVertexArrays       = load_from_driver<PFNGLDELETEVERTEXARRAYSPROC>("glDeleteVertexArrays");
@@ -34,6 +34,8 @@ namespace graphics::opengl
             glVertexArrayElementBuffer = load_from_driver<PFNGLVERTEXARRAYELEMENTBUFFERPROC>("glVertexArrayElementBuffer");
             glBindVertexArray          = load_from_driver<PFNGLBINDVERTEXARRAYPROC>("glBindVertexArray");
 
+            glBlendFuncSeparate        = load_from_driver<PFNGLBLENDFUNCSEPARATEPROC>("glBlendFuncSeparate");
+
             const auto opengl32 = GetModuleHandleW(L"opengl32.dll");
 
             glClear        = load_from_dll<PFNGLCLEARPROC>(opengl32, "glClear");
@@ -42,6 +44,8 @@ namespace graphics::opengl
             glDrawElements = load_from_dll<PFNGLDRAWELEMENTSPROC>(opengl32, "glDrawElements");
             glViewport     = load_from_dll<PFNGLVIEWPORTPROC>(opengl32, "glViewport");
 
+            glEnable       = load_from_dll<PFNGLENABLEPROC>(opengl32, "glEnable");
+            glDisable      = load_from_dll<PFNGLDISABLEPROC>(opengl32, "glDisable");
             glDepthMask    = load_from_dll<PFNGLDEPTHMASKPROC>(opengl32, "glDepthMask");
         }
 
