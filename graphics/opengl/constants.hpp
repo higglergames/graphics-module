@@ -4,20 +4,24 @@
 
 namespace graphics::opengl
 {
-    inline constexpr GLenum GL_LINES                   = 0x0001;
-    inline constexpr GLenum GL_TRIANGLES               = 0x0004;
+    inline constexpr GLenum GL_LINES                           = 0x0001;
+    inline constexpr GLenum GL_TRIANGLES                       = 0x0004;
 
-    inline constexpr GLenum GL_UNIFORM_BUFFER          = 0x8A11;
-    inline constexpr GLenum GL_SHADER_STORAGE_BUFFER   = 0x90D2;
+    inline constexpr GLenum GL_UNIFORM_BUFFER                  = 0x8A11;
+    inline constexpr GLenum GL_SHADER_STORAGE_BUFFER           = 0x90D2;
 
-    inline constexpr GLenum GL_UNSIGNED_INT            = 0x1405;
-    inline constexpr GLenum GL_FLOAT                   = 0x1406;
+    inline constexpr GLenum GL_UNSIGNED_INT                    = 0x1405;
+    inline constexpr GLenum GL_FLOAT                           = 0x1406;
 
-    inline constexpr GLbitfield GL_DYNAMIC_STORAGE_BIT = 0x00000100;
+    inline constexpr GLenum GL_SAMPLES                         = 0x80A9;
+    inline constexpr GLenum GL_CONTEXT_FLAGS                   = 0x821E;
+    inline constexpr GLenum GL_UNIFORM_BUFFER_OFFSET_ALIGNMENT = 0x8A34;
 
-    inline constexpr GLbitfield GL_DEPTH_BUFFER_BIT    = 0x00000100;
-    inline constexpr GLbitfield GL_STENCIL_BUFFER_BIT  = 0x00000400;
-    inline constexpr GLbitfield GL_COLOR_BUFFER_BIT    = 0x00004000;
+    inline constexpr GLbitfield GL_DYNAMIC_STORAGE_BIT         = 0x00000100;
+
+    inline constexpr GLbitfield GL_DEPTH_BUFFER_BIT            = 0x00000100;
+    inline constexpr GLbitfield GL_STENCIL_BUFFER_BIT          = 0x00000400;
+    inline constexpr GLbitfield GL_COLOR_BUFFER_BIT            = 0x00004000;
 
     // TODO verify the constants below.
 
@@ -50,14 +54,11 @@ namespace graphics::opengl
     inline constexpr GLenum GL_RGB8                   = 0x8051;
     inline constexpr GLenum GL_RGBA8                  = 0x8058;
 
-    inline constexpr GLenum GL_UNIFORM_BUFFER_OFFSET_ALIGNMENT           = 0x8A34;
     inline constexpr GLenum GL_SAMPLE_BUFFERS                            = 0x80A8;
-    inline constexpr GLenum GL_SAMPLES                                   = 0x80A9;
     inline constexpr GLenum GL_CLAMP_TO_EDGE                             = 0x812F;
     inline constexpr GLenum GL_DEPTH_COMPONENT24                         = 0x81A6;
     inline constexpr GLenum GL_FRAMEBUFFER_UNDEFINED                     = 0x8219;
     inline constexpr GLenum GL_DEPTH_STENCIL_ATTACHMENT                  = 0x821A;
-    inline constexpr GLenum GL_CONTEXT_FLAGS                             = 0x821E;
     inline constexpr GLenum GL_R8                                        = 0x8229;
     inline constexpr GLenum GL_DEBUG_OUTPUT_SYNCHRONOUS                  = 0x8242;
     inline constexpr GLenum GL_DEBUG_SOURCE_API                          = 0x8246;

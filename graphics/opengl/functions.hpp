@@ -50,6 +50,8 @@ namespace graphics::opengl
             glEnable       = load_from_dll<PFNGLENABLEPROC>(opengl32, "glEnable");
             glDisable      = load_from_dll<PFNGLDISABLEPROC>(opengl32, "glDisable");
             glDepthMask    = load_from_dll<PFNGLDEPTHMASKPROC>(opengl32, "glDepthMask");
+
+            glGetIntegerv  = load_from_dll<PFNGLGETINTEGERVPROC>(opengl32, "glGetIntegerv");
         }
 
         Functions() = delete;
