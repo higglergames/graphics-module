@@ -7,9 +7,6 @@
 
 namespace graphics::opengl
 {
-    // TODO find a better place for this one
-    constexpr GLuint BINDING = 0;
-
     class VertexArray final : public Object
     {
     public:
@@ -23,17 +20,17 @@ namespace graphics::opengl
             glDeleteVertexArrays(1, &_handle);
         }
 
-        void vertices_buffer(const Buffer& buffer, const GLsize stride) const
+        void attach_vertices_buffer(const Buffer& buffer, const GLsize stride) const
         {
-            glVertexArrayVertexBuffer(_handle, BINDING, buffer.handle(), 0, stride);
+            glVertexArrayVertexBuffer(_handle, default_binding, buffer.handle(), 0, stride);
         }
 
-        void elements_buffer(const Buffer& buffer) const
+        void attach_elements_buffer(const Buffer& buffer) const
         {
             glVertexArrayElementBuffer(_handle, buffer.handle());
         }
 
-        void attribute(const vertex_array_attribute& attribute) const
+        void set_attribute(const vertex_array_attribute& attribute) const
         {
             switch (attribute.type)
             {
@@ -46,7 +43,7 @@ namespace graphics::opengl
                     throw std::runtime_error(std::format("vertex attribute {} has type {:#06x}, which isn't supported", attribute.location, attribute.type));
             }
 
-            glVertexArrayAttribBinding(_handle, attribute.location, BINDING);
+            glVertexArrayAttribBinding(_handle, attribute.location, default_binding);
             glEnableVertexArrayAttrib(_handle, attribute.location);
         }
 
@@ -54,5 +51,8 @@ namespace graphics::opengl
         {
             glBindVertexArray(_handle);
         }
+
+    private:
+        static constexpr GLuint default_binding = 0;
     };
 }
