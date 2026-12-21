@@ -4,7 +4,7 @@
 
 namespace graphics::opengl
 {
-    struct vertex_array_attribute
+    struct vertex_array_attribute // TODO a better name here?
     {
         GLuint                      location;
         GLint                       components;

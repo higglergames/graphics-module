@@ -16,6 +16,7 @@ namespace graphics::opengl
     class Functions
     {
     public:
+        // TODO separate in two functions the driver and dll functions? think about it
         static void load()
         {
             // INFO without a current context the driver has no functions to give.

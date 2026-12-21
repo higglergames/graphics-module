@@ -20,9 +20,9 @@ namespace graphics::opengl
             glDeleteBuffers(1, &_handle);
         }
 
-        void storage(const std::span<const std::byte> buffer, const buffer_storage storage) const
+        void storage(const std::span<const std::byte> buffer, const buffer_flags flags) const
         {
-            glNamedBufferStorage(_handle, static_cast<GLsizeptr>(buffer.size()), buffer.data(), std::to_underlying(storage));
+            glNamedBufferStorage(_handle, static_cast<GLsizeptr>(buffer.size()), buffer.data(), std::to_underlying(flags));
         }
 
         void update(const std::span<const std::byte> buffer, const GLintptr offset) const
