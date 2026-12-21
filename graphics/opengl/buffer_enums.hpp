@@ -15,9 +15,4 @@ namespace graphics::opengl
         none    = 0,
         dynamic = GL_DYNAMIC_STORAGE_BIT
     };
-
-    [[nodiscard]] constexpr buffer_flags operator|(const buffer_flags left, const buffer_flags right)
-    {
-        return static_cast<buffer_flags>(std::to_underlying(left) | std::to_underlying(right));
-    }
 }

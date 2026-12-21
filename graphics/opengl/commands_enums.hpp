@@ -16,9 +16,4 @@ namespace graphics::opengl
         depth   = GL_DEPTH_BUFFER_BIT,
         stencil = GL_STENCIL_BUFFER_BIT
     };
-
-    [[nodiscard]] constexpr command_clear_buffer operator|(const command_clear_buffer left, const command_clear_buffer right)
-    {
-        return static_cast<command_clear_buffer>(std::to_underlying(left) | std::to_underlying(right));
-    }
 }

@@ -37,13 +37,13 @@ namespace graphics::opengl
         {
             switch (attribute.type)
             {
-                case vertex_array_attribute_type::float32:
+                case GL_FLOAT:
                 {
-                    glVertexArrayAttribFormat(_handle, attribute.location, attribute.components, std::to_underlying(attribute.type), GL_FALSE, attribute.offset);
+                    glVertexArrayAttribFormat(_handle, attribute.location, attribute.components, attribute.type, attribute.normalized, attribute.offset);
                     break;
                 }
                 default:
-                    std::unreachable();
+                    throw std::runtime_error(std::format("vertex attribute {} has type {:#06x}, which isn't supported", attribute.location, attribute.type));
             }
 
             glVertexArrayAttribBinding(_handle, attribute.location, BINDING);

@@ -1,14 +1,15 @@
 #pragma once
 
-#include "vertex_array_attribute_enums.hpp"
+#include "constants_types.hpp"
 
 namespace graphics::opengl
 {
-    struct vertex_array_attribute // TODO a better name here?
+    struct vertex_array_attribute
     {
-        GLuint                      location;
-        GLint                       components;
-        vertex_array_attribute_type type;
-        GLuint                      offset;
+        GLuint    location;
+        GLint     components;
+        GLenum    type;
+        GLboolean normalized;
+        GLuint    offset;
     };
 }
