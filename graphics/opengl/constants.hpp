@@ -17,6 +17,10 @@ namespace graphics::opengl
     inline constexpr GLenum GL_CONTEXT_FLAGS                   = 0x821E;
     inline constexpr GLenum GL_UNIFORM_BUFFER_OFFSET_ALIGNMENT = 0x8A34;
 
+    inline constexpr GLenum GL_MAX_TEXTURE_SIZE                = 0x0D33;
+    inline constexpr GLenum GL_MAX_RENDERBUFFER_SIZE           = 0x84E8;
+    inline constexpr GLenum GL_MAX_SAMPLES                     = 0x8D57;
+
     inline constexpr GLenum GL_DEBUG_OUTPUT                    = 0x92E0;
     inline constexpr GLenum GL_DEBUG_OUTPUT_SYNCHRONOUS        = 0x8242;
     inline constexpr GLenum GL_FRAMEBUFFER_SRGB                = 0x8DB9;
