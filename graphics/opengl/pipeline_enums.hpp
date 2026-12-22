@@ -20,4 +20,10 @@ namespace graphics::opengl
         src_alpha           = GL_SRC_ALPHA,
         one_minus_src_alpha = GL_ONE_MINUS_SRC_ALPHA
     };
+
+    // TODO maybe this needs to go in another place?
+    enum class pixel_store_option : GLenum
+    {
+        unpack_alignment = GL_UNPACK_ALIGNMENT
+    };
 }

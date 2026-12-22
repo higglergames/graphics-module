@@ -7,6 +7,7 @@
 #include "pipeline_functions.hpp"
 
 #include "context_functions.hpp"
+#include "texture_functions.hpp"
 
 namespace graphics::opengl
 {
@@ -40,6 +41,12 @@ namespace graphics::opengl
 
             glBlendFuncSeparate        = load_from_driver<PFNGLBLENDFUNCSEPARATEPROC>("glBlendFuncSeparate");
 
+            glCreateTextures           = load_from_driver<PFNGLCREATETEXTURESPROC>("glCreateTextures");
+            glDeleteTextures           = load_from_driver<PFNGLDELETETEXTURESPROC>("glDeleteTextures");
+            glTextureStorage2D         = load_from_driver<PFNGLTEXTURESTORAGE2DPROC>("glTextureStorage2D");
+            glTextureSubImage2D        = load_from_driver<PFNGLTEXTURESUBIMAGE2DPROC>("glTextureSubImage2D");
+            glBindTextureUnit          = load_from_driver<PFNGLBINDTEXTUREUNITPROC>("glBindTextureUnit");
+
             glDrawElementsInstancedBaseInstance = load_from_driver<PFNGLDRAWELEMENTSINSTANCEDBASEINSTANCEPROC>("glDrawElementsInstancedBaseInstance");
 
             const auto opengl32 = GetModuleHandleW(L"opengl32.dll");
@@ -53,6 +60,7 @@ namespace graphics::opengl
             glEnable       = load_from_dll<PFNGLENABLEPROC>(opengl32, "glEnable");
             glDisable      = load_from_dll<PFNGLDISABLEPROC>(opengl32, "glDisable");
             glDepthMask    = load_from_dll<PFNGLDEPTHMASKPROC>(opengl32, "glDepthMask");
+            glPixelStorei  = load_from_dll<PFNGLPIXELSTOREIPROC>(opengl32, "glPixelStorei");
 
             glGetIntegerv  = load_from_dll<PFNGLGETINTEGERVPROC>(opengl32, "glGetIntegerv");
         }

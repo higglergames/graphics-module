@@ -30,6 +30,12 @@ namespace graphics::opengl
             glDepthMask(enable ? GL_TRUE : GL_FALSE);
         }
 
+        // TODO maybe this needs to go in another place?
+        static void pixel_store(const pixel_store_option option, const GLint value)
+        {
+            glPixelStorei(std::to_underlying(option), value);
+        }
+
         Pipeline() = delete;
     };
 }

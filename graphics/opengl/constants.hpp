@@ -28,6 +28,20 @@ namespace graphics::opengl
     inline constexpr GLenum GL_CULL_FACE                       = 0x0B44;
     inline constexpr GLenum GL_BLEND                           = 0x0BE2;
 
+    inline constexpr GLenum GL_TEXTURE_2D                      = 0x0DE1;
+
+    inline constexpr GLenum GL_R8                              = 0x8229;
+    inline constexpr GLenum GL_RGB8                            = 0x8051;
+    inline constexpr GLenum GL_RGBA8                           = 0x8058;
+    inline constexpr GLenum GL_RGBA16F                         = 0x881A;
+    inline constexpr GLenum GL_SRGB8                           = 0x8C41;
+    inline constexpr GLenum GL_SRGB8_ALPHA8                    = 0x8C43;
+    inline constexpr GLenum GL_DEPTH_COMPONENT24               = 0x81A6;
+    inline constexpr GLenum GL_DEPTH_COMPONENT32F              = 0x8CAC;
+    inline constexpr GLenum GL_DEPTH24_STENCIL8                = 0x88F0;
+
+    inline constexpr GLenum GL_UNPACK_ALIGNMENT                = 0x0CF5;
+
     inline constexpr GLbitfield GL_DYNAMIC_STORAGE_BIT         = 0x00000100;
 
     inline constexpr GLbitfield GL_DEPTH_BUFFER_BIT            = 0x00000100;
@@ -41,8 +55,6 @@ namespace graphics::opengl
     inline constexpr GLenum GL_LEQUAL                 = 0x0203;
     inline constexpr GLenum GL_SRC_ALPHA              = 0x0302;
     inline constexpr GLenum GL_ONE_MINUS_SRC_ALPHA    = 0x0303;
-    inline constexpr GLenum GL_UNPACK_ALIGNMENT       = 0x0CF5;
-    inline constexpr GLenum GL_TEXTURE_2D             = 0x0DE1;
     inline constexpr GLenum GL_DONT_CARE              = 0x1100;
     inline constexpr GLenum GL_UNSIGNED_BYTE          = 0x1401;
     inline constexpr GLenum GL_RED                    = 0x1903;
@@ -59,15 +71,11 @@ namespace graphics::opengl
     inline constexpr GLenum GL_TEXTURE_WRAP_S         = 0x2802;
     inline constexpr GLenum GL_TEXTURE_WRAP_T         = 0x2803;
     inline constexpr GLenum GL_REPEAT                 = 0x2901;
-    inline constexpr GLenum GL_RGB8                   = 0x8051;
-    inline constexpr GLenum GL_RGBA8                  = 0x8058;
 
     inline constexpr GLenum GL_SAMPLE_BUFFERS                            = 0x80A8;
     inline constexpr GLenum GL_CLAMP_TO_EDGE                             = 0x812F;
-    inline constexpr GLenum GL_DEPTH_COMPONENT24                         = 0x81A6;
     inline constexpr GLenum GL_FRAMEBUFFER_UNDEFINED                     = 0x8219;
     inline constexpr GLenum GL_DEPTH_STENCIL_ATTACHMENT                  = 0x821A;
-    inline constexpr GLenum GL_R8                                        = 0x8229;
     inline constexpr GLenum GL_DEBUG_SOURCE_API                          = 0x8246;
     inline constexpr GLenum GL_DEBUG_SOURCE_WINDOW_SYSTEM                = 0x8247;
     inline constexpr GLenum GL_DEBUG_SOURCE_SHADER_COMPILER              = 0x8248;
@@ -85,19 +93,14 @@ namespace graphics::opengl
     inline constexpr GLenum GL_DEBUG_TYPE_POP_GROUP                      = 0x826A;
     inline constexpr GLenum GL_DEBUG_SEVERITY_NOTIFICATION               = 0x826B;
     inline constexpr GLenum GL_MIRRORED_REPEAT                           = 0x8370;
-    inline constexpr GLenum GL_RGBA16F                                   = 0x881A;
     inline constexpr GLenum GL_TEXTURE_COMPARE_MODE                      = 0x884C;
     inline constexpr GLenum GL_TEXTURE_COMPARE_FUNC                      = 0x884D;
     inline constexpr GLenum GL_COMPARE_REF_TO_TEXTURE                    = 0x884E;
-    inline constexpr GLenum GL_DEPTH24_STENCIL8                          = 0x88F0;
     inline constexpr GLenum GL_FRAGMENT_SHADER                           = 0x8B30;
     inline constexpr GLenum GL_VERTEX_SHADER                             = 0x8B31;
     inline constexpr GLenum GL_COMPILE_STATUS                            = 0x8B81;
     inline constexpr GLenum GL_LINK_STATUS                               = 0x8B82;
     inline constexpr GLenum GL_INFO_LOG_LENGTH                           = 0x8B84;
-    inline constexpr GLenum GL_SRGB8                                     = 0x8C41;
-    inline constexpr GLenum GL_SRGB8_ALPHA8                              = 0x8C43;
-    inline constexpr GLenum GL_DEPTH_COMPONENT32F                        = 0x8CAC;
     inline constexpr GLenum GL_FRAMEBUFFER_COMPLETE                      = 0x8CD5;
     inline constexpr GLenum GL_FRAMEBUFFER_INCOMPLETE_ATTACHMENT         = 0x8CD6;
     inline constexpr GLenum GL_FRAMEBUFFER_INCOMPLETE_MISSING_ATTACHMENT = 0x8CD7;

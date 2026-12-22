@@ -15,4 +15,8 @@ namespace graphics::opengl
 
     using PFNGLDEPTHMASKPROC = void(APIENTRY*)(GLboolean flag);
     inline PFNGLDEPTHMASKPROC glDepthMask;
+
+    // TODO maybe this needs to go in another place?
+    using PFNGLPIXELSTOREIPROC = void(APIENTRY*)(GLenum name, GLint value);
+    inline PFNGLPIXELSTOREIPROC glPixelStorei;
 }
