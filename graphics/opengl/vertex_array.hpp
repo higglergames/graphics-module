@@ -20,7 +20,7 @@ namespace graphics::opengl
             glDeleteVertexArrays(1, &_handle);
         }
 
-        void attach_vertices_buffer(const Buffer& buffer, const GLsize stride) const
+        void attach_vertices_buffer(const Buffer& buffer, const GLint stride) const
         {
             glVertexArrayVertexBuffer(_handle, default_binding, buffer.handle(), 0, stride);
         }

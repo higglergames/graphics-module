@@ -8,11 +8,12 @@ namespace graphics::opengl
     class Context
     {
     public:
-        // TODO maybe call this just integer?
-        //      maybe call it query? sounds cool needs to return the value instead of passing it as param
-        static void get_integer(const context_state state, GLint* values)
+        [[nodiscard]] static GLint query(const context_state state)
         {
-            glGetIntegerv(std::to_underlying(state), values);
+            GLint value { };
+            glGetIntegerv(std::to_underlying(state), &value);
+
+            return value;
         }
 
         Context() = delete;

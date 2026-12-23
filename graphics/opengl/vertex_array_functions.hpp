@@ -4,10 +4,10 @@
 
 namespace graphics::opengl
 {
-    using PFNGLCREATEVERTEXARRAYSPROC = void(APIENTRY*)(GLsize count, GLuint* vertex_arrays);
+    using PFNGLCREATEVERTEXARRAYSPROC = void(APIENTRY*)(GLint count, GLuint* vertex_arrays);
     inline PFNGLCREATEVERTEXARRAYSPROC glCreateVertexArrays;
 
-    using PFNGLDELETEVERTEXARRAYSPROC = void(APIENTRY*)(GLsize count, const GLuint* vertex_arrays);
+    using PFNGLDELETEVERTEXARRAYSPROC = void(APIENTRY*)(GLint count, const GLuint* vertex_arrays);
     inline PFNGLDELETEVERTEXARRAYSPROC glDeleteVertexArrays;
 
     using PFNGLVERTEXARRAYATTRIBFORMATPROC = void(APIENTRY*)(GLuint vertex_array, GLuint attribute, GLint size, GLenum type, GLboolean normalized, GLuint relative_offset);
@@ -19,7 +19,7 @@ namespace graphics::opengl
     using PFNGLENABLEVERTEXARRAYATTRIBPROC = void(APIENTRY*)(GLuint vertex_array, GLuint attribute);
     inline PFNGLENABLEVERTEXARRAYATTRIBPROC glEnableVertexArrayAttrib;
 
-    using PFNGLVERTEXARRAYVERTEXBUFFERPROC = void(APIENTRY*)(GLuint vertex_array, GLuint binding, GLuint buffer, GLintptr offset, GLsize stride);
+    using PFNGLVERTEXARRAYVERTEXBUFFERPROC = void(APIENTRY*)(GLuint vertex_array, GLuint binding, GLuint buffer, GLintptr offset, GLint stride);
     inline PFNGLVERTEXARRAYVERTEXBUFFERPROC glVertexArrayVertexBuffer;
 
     using PFNGLVERTEXARRAYELEMENTBUFFERPROC = void(APIENTRY*)(GLuint vertex_array, GLuint buffer);
