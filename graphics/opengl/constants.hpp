@@ -54,6 +54,9 @@ namespace graphics::opengl
     inline constexpr GLbitfield GL_STENCIL_BUFFER_BIT          = 0x00000400;
     inline constexpr GLbitfield GL_COLOR_BUFFER_BIT            = 0x00004000;
 
+    inline constexpr GLboolean  GL_FALSE = 0;
+    inline constexpr GLboolean  GL_TRUE  = 1;
+
     // TODO verify the constants below.
 
     inline constexpr GLenum GL_ONE                    = 1;
@@ -118,7 +121,4 @@ namespace graphics::opengl
     inline constexpr GLenum GL_DEBUG_SEVERITY_MEDIUM                     = 0x9147;
     inline constexpr GLenum GL_DEBUG_SEVERITY_LOW                        = 0x9148;
     inline constexpr GLenum GL_CONTEXT_FLAG_DEBUG_BIT                    = 0x00000002;
-
-    inline constexpr GLboolean GL_FALSE = 0;
-    inline constexpr GLboolean GL_TRUE  = 1;
 }
