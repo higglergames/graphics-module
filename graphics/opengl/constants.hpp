@@ -30,6 +30,12 @@ namespace graphics::opengl
 
     inline constexpr GLenum GL_TEXTURE_2D                      = 0x0DE1;
 
+    inline constexpr GLenum GL_NEAREST                         = 0x2600;
+    inline constexpr GLenum GL_LINEAR                          = 0x2601;
+    inline constexpr GLenum GL_REPEAT                          = 0x2901;
+    inline constexpr GLenum GL_MIRRORED_REPEAT                 = 0x8370;
+    inline constexpr GLenum GL_CLAMP_TO_EDGE                   = 0x812F;
+
     inline constexpr GLenum GL_R8                              = 0x8229;
     inline constexpr GLenum GL_RGB8                            = 0x8051;
     inline constexpr GLenum GL_RGBA8                           = 0x8058;
@@ -62,18 +68,14 @@ namespace graphics::opengl
     inline constexpr GLenum GL_RGBA                   = 0x1908;
     inline constexpr GLenum GL_RENDERER               = 0x1F01;
     inline constexpr GLenum GL_VERSION                = 0x1F02;
-    inline constexpr GLenum GL_NEAREST                = 0x2600;
-    inline constexpr GLenum GL_LINEAR                 = 0x2601;
     inline constexpr GLenum GL_NEAREST_MIPMAP_NEAREST = 0x2700;
     inline constexpr GLenum GL_LINEAR_MIPMAP_LINEAR   = 0x2703;
     inline constexpr GLenum GL_TEXTURE_MAG_FILTER     = 0x2800;
     inline constexpr GLenum GL_TEXTURE_MIN_FILTER     = 0x2801;
     inline constexpr GLenum GL_TEXTURE_WRAP_S         = 0x2802;
     inline constexpr GLenum GL_TEXTURE_WRAP_T         = 0x2803;
-    inline constexpr GLenum GL_REPEAT                 = 0x2901;
 
     inline constexpr GLenum GL_SAMPLE_BUFFERS                            = 0x80A8;
-    inline constexpr GLenum GL_CLAMP_TO_EDGE                             = 0x812F;
     inline constexpr GLenum GL_FRAMEBUFFER_UNDEFINED                     = 0x8219;
     inline constexpr GLenum GL_DEPTH_STENCIL_ATTACHMENT                  = 0x821A;
     inline constexpr GLenum GL_DEBUG_SOURCE_API                          = 0x8246;
@@ -92,7 +94,6 @@ namespace graphics::opengl
     inline constexpr GLenum GL_DEBUG_TYPE_PUSH_GROUP                     = 0x8269;
     inline constexpr GLenum GL_DEBUG_TYPE_POP_GROUP                      = 0x826A;
     inline constexpr GLenum GL_DEBUG_SEVERITY_NOTIFICATION               = 0x826B;
-    inline constexpr GLenum GL_MIRRORED_REPEAT                           = 0x8370;
     inline constexpr GLenum GL_TEXTURE_COMPARE_MODE                      = 0x884C;
     inline constexpr GLenum GL_TEXTURE_COMPARE_FUNC                      = 0x884D;
     inline constexpr GLenum GL_COMPARE_REF_TO_TEXTURE                    = 0x884E;
