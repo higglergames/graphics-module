@@ -1,13 +1,13 @@
 #pragma once
 
 #include "buffer_functions.hpp"
+#include "texture_functions.hpp"
 #include "vertex_array_functions.hpp"
 
 #include "commands_functions.hpp"
 #include "pipeline_functions.hpp"
 
 #include "context_functions.hpp"
-#include "texture_functions.hpp"
 
 namespace graphics::opengl
 {
