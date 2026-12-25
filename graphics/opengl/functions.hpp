@@ -17,36 +17,16 @@ namespace graphics::opengl
     class Functions
     {
     public:
-        // TODO separate in two functions the driver and dll functions? think about it
         static void load()
         {
             // INFO without a current context the driver has no functions to give.
             assert(wglGetCurrentContext() != nullptr);
 
-            glCreateBuffers            = load_from_driver<PFNGLCREATEBUFFERSPROC>("glCreateBuffers");
-            glDeleteBuffers            = load_from_driver<PFNGLDELETEBUFFERSPROC>("glDeleteBuffers");
-            glNamedBufferStorage       = load_from_driver<PFNGLNAMEDBUFFERSTORAGEPROC>("glNamedBufferStorage");
-            glNamedBufferSubData       = load_from_driver<PFNGLNAMEDBUFFERSUBDATAPROC>("glNamedBufferSubData");
-            glBindBufferBase           = load_from_driver<PFNGLBINDBUFFERBASEPROC>("glBindBufferBase");
-            glBindBufferRange          = load_from_driver<PFNGLBINDBUFFERRANGEPROC>("glBindBufferRange");
+            load_buffer_functions();
+            load_texture_functions();
+            load_vertex_array_functions();
 
-            glCreateVertexArrays       = load_from_driver<PFNGLCREATEVERTEXARRAYSPROC>("glCreateVertexArrays");
-            glDeleteVertexArrays       = load_from_driver<PFNGLDELETEVERTEXARRAYSPROC>("glDeleteVertexArrays");
-            glVertexArrayAttribFormat  = load_from_driver<PFNGLVERTEXARRAYATTRIBFORMATPROC>("glVertexArrayAttribFormat");
-            glVertexArrayAttribBinding = load_from_driver<PFNGLVERTEXARRAYATTRIBBINDINGPROC>("glVertexArrayAttribBinding");
-            glEnableVertexArrayAttrib  = load_from_driver<PFNGLENABLEVERTEXARRAYATTRIBPROC>("glEnableVertexArrayAttrib");
-            glVertexArrayVertexBuffer  = load_from_driver<PFNGLVERTEXARRAYVERTEXBUFFERPROC>("glVertexArrayVertexBuffer");
-            glVertexArrayElementBuffer = load_from_driver<PFNGLVERTEXARRAYELEMENTBUFFERPROC>("glVertexArrayElementBuffer");
-            glBindVertexArray          = load_from_driver<PFNGLBINDVERTEXARRAYPROC>("glBindVertexArray");
-
-            glBlendFuncSeparate        = load_from_driver<PFNGLBLENDFUNCSEPARATEPROC>("glBlendFuncSeparate");
-
-            glCreateTextures           = load_from_driver<PFNGLCREATETEXTURESPROC>("glCreateTextures");
-            glDeleteTextures           = load_from_driver<PFNGLDELETETEXTURESPROC>("glDeleteTextures");
-            glTextureStorage2D         = load_from_driver<PFNGLTEXTURESTORAGE2DPROC>("glTextureStorage2D");
-            glTextureSubImage2D        = load_from_driver<PFNGLTEXTURESUBIMAGE2DPROC>("glTextureSubImage2D");
-            glBindTextureUnit          = load_from_driver<PFNGLBINDTEXTUREUNITPROC>("glBindTextureUnit");
-
+            glBlendFuncSeparate                 = load_from_driver<PFNGLBLENDFUNCSEPARATEPROC>("glBlendFuncSeparate");
             glDrawElementsInstancedBaseInstance = load_from_driver<PFNGLDRAWELEMENTSINSTANCEDBASEINSTANCEPROC>("glDrawElementsInstancedBaseInstance");
 
             const auto opengl32 = GetModuleHandleW(L"opengl32.dll");
@@ -91,6 +71,44 @@ namespace graphics::opengl
             }
 
             throw std::runtime_error(std::format("failed to load function {} from driver", name));
+        }
+
+        static void load_buffer_functions()
+        {
+            glCreateBuffers      = load_from_driver<PFNGLCREATEBUFFERSPROC>("glCreateBuffers");
+            glDeleteBuffers      = load_from_driver<PFNGLDELETEBUFFERSPROC>("glDeleteBuffers");
+
+            glNamedBufferStorage = load_from_driver<PFNGLNAMEDBUFFERSTORAGEPROC>("glNamedBufferStorage");
+            glNamedBufferSubData = load_from_driver<PFNGLNAMEDBUFFERSUBDATAPROC>("glNamedBufferSubData");
+
+            glBindBufferBase     = load_from_driver<PFNGLBINDBUFFERBASEPROC>("glBindBufferBase");
+            glBindBufferRange    = load_from_driver<PFNGLBINDBUFFERRANGEPROC>("glBindBufferRange");
+        }
+
+        static void load_texture_functions()
+        {
+            glCreateTextures    = load_from_driver<PFNGLCREATETEXTURESPROC>("glCreateTextures");
+            glDeleteTextures    = load_from_driver<PFNGLDELETETEXTURESPROC>("glDeleteTextures");
+
+            glTextureStorage2D  = load_from_driver<PFNGLTEXTURESTORAGE2DPROC>("glTextureStorage2D");
+            glTextureSubImage2D = load_from_driver<PFNGLTEXTURESUBIMAGE2DPROC>("glTextureSubImage2D");
+
+            glBindTextureUnit   = load_from_driver<PFNGLBINDTEXTUREUNITPROC>("glBindTextureUnit");
+        }
+
+        static void load_vertex_array_functions()
+        {
+            glCreateVertexArrays       = load_from_driver<PFNGLCREATEVERTEXARRAYSPROC>("glCreateVertexArrays");
+            glDeleteVertexArrays       = load_from_driver<PFNGLDELETEVERTEXARRAYSPROC>("glDeleteVertexArrays");
+
+            glVertexArrayAttribFormat  = load_from_driver<PFNGLVERTEXARRAYATTRIBFORMATPROC>("glVertexArrayAttribFormat");
+            glVertexArrayAttribBinding = load_from_driver<PFNGLVERTEXARRAYATTRIBBINDINGPROC>("glVertexArrayAttribBinding");
+            glEnableVertexArrayAttrib  = load_from_driver<PFNGLENABLEVERTEXARRAYATTRIBPROC>("glEnableVertexArrayAttrib");
+
+            glVertexArrayVertexBuffer  = load_from_driver<PFNGLVERTEXARRAYVERTEXBUFFERPROC>("glVertexArrayVertexBuffer");
+            glVertexArrayElementBuffer = load_from_driver<PFNGLVERTEXARRAYELEMENTBUFFERPROC>("glVertexArrayElementBuffer");
+
+            glBindVertexArray          = load_from_driver<PFNGLBINDVERTEXARRAYPROC>("glBindVertexArray");
         }
     };
 }

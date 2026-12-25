@@ -35,12 +35,12 @@ namespace graphics::opengl
             glNamedBufferSubData(_handle, offset, static_cast<GLintptr>(bytes.size()), bytes.data());
         }
 
-        void bind_base(const buffer_target target, const GLuint binding) const
+        void bind(const buffer_target target, const GLuint binding) const
         {
             glBindBufferBase(std::to_underlying(target), binding, _handle);
         }
 
-        void bind_range(const buffer_target target, const GLuint binding, const GLintptr offset, const GLintptr size) const
+        void bind(const buffer_target target, const GLuint binding, const GLintptr offset, const GLintptr size) const
         {
             glBindBufferRange(std::to_underlying(target), binding, _handle, offset, size);
         }

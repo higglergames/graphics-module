@@ -31,7 +31,7 @@ namespace graphics::opengl
             glVertexArrayElementBuffer(_handle, buffer.handle());
         }
 
-        void set_attribute(const vertex_array_attribute& attribute) const
+        void add_attribute(const vertex_array_attribute& attribute) const
         {
             switch (attribute.type)
             {
