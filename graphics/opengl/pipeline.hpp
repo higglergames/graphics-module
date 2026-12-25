@@ -31,6 +31,7 @@ namespace graphics::opengl
         }
 
         // TODO maybe this needs to go in another place?
+        // TODO remove this when we are not using 1 single channel anymore and we kind of use 4 channels always
         static void pixel_store(const pixel_store_option option, const GLint value)
         {
             glPixelStorei(std::to_underlying(option), value);

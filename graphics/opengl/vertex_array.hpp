@@ -1,6 +1,7 @@
 #pragma once
 
 #include "buffer.hpp"
+#include "constants.hpp"
 
 #include "vertex_array_attribute.hpp"
 #include "vertex_array_functions.hpp"

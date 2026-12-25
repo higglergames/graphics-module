@@ -17,6 +17,7 @@ namespace graphics::opengl
     inline PFNGLDEPTHMASKPROC glDepthMask;
 
     // TODO maybe this needs to go in another place?
+    // TODO remove this when we are not using 1 single channel anymore and we kind of use 4 channels always
     using PFNGLPIXELSTOREIPROC = void(APIENTRY*)(GLenum name, GLint value);
     inline PFNGLPIXELSTOREIPROC glPixelStorei;
 }
