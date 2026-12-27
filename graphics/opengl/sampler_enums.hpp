@@ -19,4 +19,9 @@ namespace graphics::opengl
         mirrored      = 0x8370, // GL_MIRRORED_REPEAT
         repeat        = 0x2901  // GL_REPEAT
     };
+
+    enum class sampler_compare : GLenum
+    {
+        less_equal = 0x0203 // GL_LEQUAL
+    };
 }

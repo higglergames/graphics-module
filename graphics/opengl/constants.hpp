@@ -37,16 +37,6 @@ namespace graphics::opengl
 
     inline constexpr GLenum GL_UNPACK_ALIGNMENT                = 0x0CF5;
 
-    inline constexpr GLenum GL_TEXTURE_MIN_FILTER              = 0x2801;
-    inline constexpr GLenum GL_TEXTURE_MAG_FILTER              = 0x2800;
-
-    inline constexpr GLenum GL_TEXTURE_WRAP_S                  = 0x2802;
-    inline constexpr GLenum GL_TEXTURE_WRAP_T                  = 0x2803;
-
-    inline constexpr GLenum GL_COMPARE_REF_TO_TEXTURE          = 0x884E;
-    inline constexpr GLenum GL_TEXTURE_COMPARE_MODE            = 0x884C;
-    inline constexpr GLenum GL_TEXTURE_COMPARE_FUNC            = 0x884D;
-
     inline constexpr GLboolean GL_FALSE = 0;
     inline constexpr GLboolean GL_TRUE  = 1;
 
@@ -54,7 +44,6 @@ namespace graphics::opengl
 
     inline constexpr GLenum GL_ONE                    = 1;
     inline constexpr GLenum GL_NONE                   = 0x0000;
-    inline constexpr GLenum GL_LEQUAL                 = 0x0203;
     inline constexpr GLenum GL_SRC_ALPHA              = 0x0302;
     inline constexpr GLenum GL_ONE_MINUS_SRC_ALPHA    = 0x0303;
     inline constexpr GLenum GL_DONT_CARE              = 0x1100;
