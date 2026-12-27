@@ -6,14 +6,17 @@ namespace graphics::opengl
 {
     enum class sampler_filter : GLenum
     {
-        linear  = 0x2601, // GL_LINEAR
-        nearest = 0x2600  // GL_NEAREST
+        mipmap_nearest = 0x2700, // GL_NEAREST_MIPMAP_NEAREST
+        mipmap_linear  = 0x2703, // GL_LINEAR_MIPMAP_LINEAR
+
+        nearest        = 0x2600, // GL_NEAREST
+        linear         = 0x2601  // GL_LINEAR
     };
 
     enum class sampler_wrap : GLenum
     {
-        repeat        = 0x2901, // GL_REPEAT
+        clamp_to_edge = 0x812F, // GL_CLAMP_TO_EDGE
         mirrored      = 0x8370, // GL_MIRRORED_REPEAT
-        clamp_to_edge = 0x812F  // GL_CLAMP_TO_EDGE
+        repeat        = 0x2901  // GL_REPEAT
     };
 }

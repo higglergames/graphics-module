@@ -1,8 +1,10 @@
 #pragma once
 
 #include "buffer_functions.hpp"
-#include "texture_functions.hpp"
 #include "vertex_array_functions.hpp"
+
+#include "sampler_functions.hpp"
+#include "texture_functions.hpp"
 
 #include "commands_functions.hpp"
 #include "pipeline_functions.hpp"
@@ -23,8 +25,10 @@ namespace graphics::opengl
             assert(wglGetCurrentContext() != nullptr);
 
             load_buffer_functions();
-            load_texture_functions();
             load_vertex_array_functions();
+
+            load_sampler_functions();
+            load_texture_functions();
 
             glBlendFuncSeparate                 = load_from_driver<PFNGLBLENDFUNCSEPARATEPROC>("glBlendFuncSeparate");
             glDrawElementsInstancedBaseInstance = load_from_driver<PFNGLDRAWELEMENTSINSTANCEDBASEINSTANCEPROC>("glDrawElementsInstancedBaseInstance");
@@ -109,6 +113,16 @@ namespace graphics::opengl
             glVertexArrayElementBuffer = load_from_driver<PFNGLVERTEXARRAYELEMENTBUFFERPROC>("glVertexArrayElementBuffer");
 
             glBindVertexArray          = load_from_driver<PFNGLBINDVERTEXARRAYPROC>("glBindVertexArray");
+        }
+
+        static void load_sampler_functions()
+        {
+            glCreateSamplers    = load_from_driver<PFNGLCREATESAMPLERSPROC>("glCreateSamplers");
+            glDeleteSamplers    = load_from_driver<PFNGLDELETESAMPLERSPROC>("glDeleteSamplers");
+
+            glSamplerParameteri = load_from_driver<PFNGLSAMPLERPARAMETERIPROC>("glSamplerParameteri");
+
+            glBindSampler       = load_from_driver<PFNGLBINDSAMPLERPROC>("glBindSampler");
         }
     };
 }
