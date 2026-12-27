@@ -22,6 +22,7 @@ namespace graphics::opengl
     inline constexpr GLenum GL_CULL_FACE                       = 0x0B44;
     inline constexpr GLenum GL_BLEND                           = 0x0BE2;
 
+    // TODO this needs to be part of an enum
     inline constexpr GLenum GL_TEXTURE_2D                      = 0x0DE1;
 
     inline constexpr GLenum GL_R8                              = 0x8229;
@@ -83,8 +84,6 @@ namespace graphics::opengl
     inline constexpr GLenum GL_DEBUG_TYPE_PUSH_GROUP                     = 0x8269;
     inline constexpr GLenum GL_DEBUG_TYPE_POP_GROUP                      = 0x826A;
     inline constexpr GLenum GL_DEBUG_SEVERITY_NOTIFICATION               = 0x826B;
-    inline constexpr GLenum GL_FRAGMENT_SHADER                           = 0x8B30;
-    inline constexpr GLenum GL_VERTEX_SHADER                             = 0x8B31;
     inline constexpr GLenum GL_COMPILE_STATUS                            = 0x8B81;
     inline constexpr GLenum GL_LINK_STATUS                               = 0x8B82;
     inline constexpr GLenum GL_INFO_LOG_LENGTH                           = 0x8B84;
