@@ -39,9 +39,6 @@ namespace graphics::opengl
     inline constexpr GLenum GL_ONE_MINUS_SRC_ALPHA    = 0x0303;
     inline constexpr GLenum GL_DONT_CARE              = 0x1100;
     inline constexpr GLenum GL_UNSIGNED_BYTE          = 0x1401;
-    inline constexpr GLenum GL_RED                    = 0x1903;
-    inline constexpr GLenum GL_RGB                    = 0x1907;
-    inline constexpr GLenum GL_RGBA                   = 0x1908;
     inline constexpr GLenum GL_RENDERER               = 0x1F01;
     inline constexpr GLenum GL_VERSION                = 0x1F02;
 

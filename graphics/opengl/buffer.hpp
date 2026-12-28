@@ -9,21 +9,17 @@ namespace graphics::opengl
 {
     class Buffer final : public Object
     {
-    public:
-        void create() noexcept override
+        void create_handle() noexcept override
         {
-            assert(_handle == 0);
-
             glCreateBuffers(1, &_handle);
         }
 
-        void destroy() noexcept override
+        void destroy_handle() noexcept override
         {
-             glDeleteBuffers(1, &_handle);
-
-            _handle = 0;
+            glDeleteBuffers(1, &_handle);
         }
 
+    public:
         void allocate(const GLintptr size, const buffer_flags flags) const
         {
             glNamedBufferStorage(_handle, size, nullptr, std::to_underlying(flags));

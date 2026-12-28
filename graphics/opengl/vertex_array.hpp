@@ -11,21 +11,17 @@ namespace graphics::opengl
 {
     class VertexArray final : public Object
     {
-    public:
-        void create() noexcept override
+        void create_handle() noexcept override
         {
-            assert(_handle == 0);
-
             glCreateVertexArrays(1, &_handle);
         }
 
-        void destroy() noexcept override
+        void destroy_handle() noexcept override
         {
-             glDeleteVertexArrays(1, &_handle);
-
-            _handle = 0;
+            glDeleteVertexArrays(1, &_handle);
         }
 
+    public:
         void attach_vertices_buffer(const Buffer& buffer, const GLint stride) const
         {
             glVertexArrayVertexBuffer(_handle, default_binding, buffer.handle(), 0, stride);

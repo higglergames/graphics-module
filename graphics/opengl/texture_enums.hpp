@@ -20,4 +20,12 @@ namespace graphics::opengl
         depth32f         = GL_DEPTH_COMPONENT32F, // TODO remove the f
         depth24_stencil8 = GL_DEPTH24_STENCIL8
     };
+
+    enum class pixel_format : GLenum
+    {
+        none = 0x0000, // GL_NONE
+        red  = 0x1903, // GL_RED
+        rgb  = 0x1907, // GL_RGB
+        rgba = 0x1908  // GL_RGBA
+    };
 }

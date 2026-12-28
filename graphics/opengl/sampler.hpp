@@ -10,21 +10,17 @@ namespace graphics::opengl
 {
     class Sampler final : public Object
     {
-    public:
-        void create() noexcept override
+        void create_handle() noexcept override
         {
-            assert(_handle == 0);
-
             glCreateSamplers(1, &_handle);
         }
 
-        void destroy() noexcept override
+        void destroy_handle() noexcept override
         {
-             glDeleteSamplers(1, &_handle);
-
-            _handle = 0;
+            glDeleteSamplers(1, &_handle);
         }
 
+    public:
         void filter(const sampler_filter min, const sampler_filter mag) const noexcept
         {
             assert(mag == sampler_filter::nearest || mag == sampler_filter::linear);

@@ -6,24 +6,56 @@
 #include "texture_enums.hpp"
 #include "texture_functions.hpp"
 
+#include "context.hpp"
+#include "pipeline.hpp"
+
 namespace graphics::opengl
 {
-    // TODO make it final when you remove the one from game_engine
-    class Texture : public Object
+    class Texture final : public Object
     {
-    public:
-        void create() noexcept override
+        void create_handle() noexcept override
         {
-            assert(_handle == 0);
-
             glCreateTextures(texture_2d, 1, &_handle);
         }
 
-        void destroy() noexcept override
+        void destroy_handle() noexcept override
         {
-             glDeleteTextures(1, &_handle);
+            glDeleteTextures(1, &_handle);
+        }
 
-            _handle = 0;
+    public:
+        void allocate(const GLint width, const GLint height, const texture_format format, const pixel_format layout, const GLint levels) noexcept
+        {
+            assert(width > 0 && height > 0);
+            assert(std::max(width, height) <= Context::query(context_state::max_texture_size));
+
+            glTextureStorage2D(_handle, levels, std::to_underlying(format), width, height);
+
+            _width  = width;
+            _height = height;
+            _format = format;
+            _layout = layout;
+        }
+
+        void upload(const std::span<const std::byte> pixels) const
+        {
+            assert(_layout != pixel_format::none);
+
+            const std::size_t channels = _layout == pixel_format::red ? 1 : _layout == pixel_format::rgb ? 3 : 4;
+            assert(pixels.size() == static_cast<std::size_t>(_width) *
+                                    static_cast<std::size_t>(_height) * channels);
+            if (channels == 4)
+            {
+                glTextureSubImage2D(_handle, 0, 0, 0, _width, _height, std::to_underlying(_layout), GL_UNSIGNED_BYTE, pixels.data());
+            }
+            else
+            {
+                Pipeline::pixel_store(pixel_store_option::unpack_alignment, 1);
+
+                glTextureSubImage2D(_handle, 0, 0, 0, _width, _height, std::to_underlying(_layout), GL_UNSIGNED_BYTE, pixels.data());
+
+                Pipeline::pixel_store(pixel_store_option::unpack_alignment, 4);
+            }
         }
 
         void bind(const GLuint unit) const noexcept
@@ -46,9 +78,10 @@ namespace graphics::opengl
             return _format;
         }
 
-    protected: // TODO private again when allocate moves here
+    private:
         GLint          _width  { };
         GLint          _height { };
         texture_format _format { };
+        pixel_format   _layout { };
     };
 }
