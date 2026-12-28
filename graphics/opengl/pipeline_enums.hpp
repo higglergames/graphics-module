@@ -24,6 +24,6 @@ namespace graphics::opengl
     // TODO maybe this needs to go in another place?
     enum class pixel_store_option : GLenum
     {
-        unpack_alignment = GL_UNPACK_ALIGNMENT
+        unpack_alignment = 0x0CF5 // GL_UNPACK_ALIGNMENT
     };
 }

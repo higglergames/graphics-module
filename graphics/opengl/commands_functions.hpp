@@ -21,4 +21,7 @@ namespace graphics::opengl
 
      using PFNGLVIEWPORTPROC = void(APIENTRY*)(GLint x, GLint y, GLint width, GLint height);
      inline PFNGLVIEWPORTPROC glViewport;
+
+     using PFNGLREADNPIXELSPROC = void(APIENTRY*)(GLint x, GLint y, GLint width, GLint height, GLenum format, GLenum type, GLint size, void* data);
+     inline PFNGLREADNPIXELSPROC glReadnPixels;
 }

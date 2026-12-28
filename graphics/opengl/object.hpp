@@ -6,10 +6,10 @@ namespace graphics::opengl
 {
     class Object
     {
-    public:
-        Object(const Object&)            = delete;
-        Object& operator=(const Object&) = delete;
+        virtual void  create_handle() noexcept = 0;
+        virtual void destroy_handle() noexcept = 0;
 
+    public:
         void create() noexcept
         {
             assert(_handle == 0);
@@ -27,9 +27,8 @@ namespace graphics::opengl
             return _handle;
         }
 
-    private:
-        virtual void  create_handle() noexcept = 0;
-        virtual void destroy_handle() noexcept = 0;
+        Object(const Object&) = delete;
+        Object& operator=(const Object&) = delete;
 
     protected:
          Object() = default;

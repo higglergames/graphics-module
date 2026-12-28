@@ -6,7 +6,6 @@ namespace graphics::opengl
 {
     enum class context_state : GLenum
     {
-        samples                  = 0x80A9, // GL_SAMPLES
         context_flags            = 0x821E, // GL_CONTEXT_FLAGS
         uniform_buffer_alignment = 0x8A34, // GL_UNIFORM_BUFFER_OFFSET_ALIGNMENT
 

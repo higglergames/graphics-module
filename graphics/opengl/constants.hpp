@@ -26,8 +26,6 @@ namespace graphics::opengl
     inline constexpr GLenum GL_DEPTH_COMPONENT32F       = 0x8CAC;
     inline constexpr GLenum GL_DEPTH24_STENCIL8         = 0x88F0;
 
-    inline constexpr GLenum GL_UNPACK_ALIGNMENT         = 0x0CF5;
-
     inline constexpr GLboolean GL_FALSE = 0;
     inline constexpr GLboolean GL_TRUE  = 1;
 

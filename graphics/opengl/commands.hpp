@@ -5,6 +5,8 @@
 #include "commands_enums.hpp"
 #include "commands_functions.hpp"
 
+#include "texture_enums.hpp"
+
 namespace graphics::opengl
 {
     class Commands
@@ -42,6 +44,13 @@ namespace graphics::opengl
         static void viewport(const GLint x, const GLint y, const GLint width, const GLint height)
         {
             glViewport(x, y, width, height);
+        }
+
+        static void read_pixels(const GLint x, const GLint y, const GLint width, const GLint height, const std::span<std::byte> pixels)
+        {
+            assert(pixels.size() == static_cast<std::size_t>(width) * static_cast<std::size_t>(height) * 4);
+
+            glReadnPixels(x, y, width, height, std::to_underlying(pixel_format::rgba), GL_UNSIGNED_BYTE, static_cast<GLint>(pixels.size()), pixels.data());
         }
 
         Commands() = delete;

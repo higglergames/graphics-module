@@ -30,23 +30,12 @@ namespace graphics::opengl
             load_sampler_functions();
             load_texture_functions();
 
-            glBlendFuncSeparate                 = load_from_driver<PFNGLBLENDFUNCSEPARATEPROC>("glBlendFuncSeparate");
-            glDrawElementsInstancedBaseInstance = load_from_driver<PFNGLDRAWELEMENTSINSTANCEDBASEINSTANCEPROC>("glDrawElementsInstancedBaseInstance");
-
             const auto opengl32 = GetModuleHandleW(L"opengl32.dll");
 
-            glClear        = load_from_dll<PFNGLCLEARPROC>(opengl32, "glClear");
-            glClearColor   = load_from_dll<PFNGLCLEARCOLORPROC>(opengl32, "glClearColor");
-            glDrawArrays   = load_from_dll<PFNGLDRAWARRAYSPROC>(opengl32, "glDrawArrays");
-            glDrawElements = load_from_dll<PFNGLDRAWELEMENTSPROC>(opengl32, "glDrawElements");
-            glViewport     = load_from_dll<PFNGLVIEWPORTPROC>(opengl32, "glViewport");
+            glGetIntegerv = load_from_dll<PFNGLGETINTEGERVPROC>(opengl32, "glGetIntegerv");
 
-            glEnable       = load_from_dll<PFNGLENABLEPROC>(opengl32, "glEnable");
-            glDisable      = load_from_dll<PFNGLDISABLEPROC>(opengl32, "glDisable");
-            glDepthMask    = load_from_dll<PFNGLDEPTHMASKPROC>(opengl32, "glDepthMask");
-            glPixelStorei  = load_from_dll<PFNGLPIXELSTOREIPROC>(opengl32, "glPixelStorei");
-
-            glGetIntegerv  = load_from_dll<PFNGLGETINTEGERVPROC>(opengl32, "glGetIntegerv");
+            load_commands_functions(opengl32);
+            load_pipeline_functions(opengl32);
         }
 
         Functions() = delete;
@@ -123,6 +112,32 @@ namespace graphics::opengl
             glSamplerParameteri = load_from_driver<PFNGLSAMPLERPARAMETERIPROC>("glSamplerParameteri");
 
             glBindSampler       = load_from_driver<PFNGLBINDSAMPLERPROC>("glBindSampler");
+        }
+
+        static void load_commands_functions(const HMODULE handle)
+        {
+            glClear        = load_from_dll<PFNGLCLEARPROC>(handle, "glClear");
+            glClearColor   = load_from_dll<PFNGLCLEARCOLORPROC>(handle, "glClearColor");
+            glDrawArrays   = load_from_dll<PFNGLDRAWARRAYSPROC>(handle, "glDrawArrays");
+            glDrawElements = load_from_dll<PFNGLDRAWELEMENTSPROC>(handle, "glDrawElements");
+            glViewport     = load_from_dll<PFNGLVIEWPORTPROC>(handle, "glViewport");
+
+            // INFO opengl functions available in the driver
+
+            glDrawElementsInstancedBaseInstance = load_from_driver<PFNGLDRAWELEMENTSINSTANCEDBASEINSTANCEPROC>("glDrawElementsInstancedBaseInstance");
+            glReadnPixels                       = load_from_driver<PFNGLREADNPIXELSPROC>("glReadnPixels");
+        }
+
+        static void load_pipeline_functions(const HMODULE handle)
+        {
+            glEnable      = load_from_dll<PFNGLENABLEPROC>(handle, "glEnable");
+            glDisable     = load_from_dll<PFNGLDISABLEPROC>(handle, "glDisable");
+            glDepthMask   = load_from_dll<PFNGLDEPTHMASKPROC>(handle, "glDepthMask");
+            glPixelStorei = load_from_dll<PFNGLPIXELSTOREIPROC>(handle, "glPixelStorei");
+
+            // INFO opengl functions available in the driver
+
+            glBlendFuncSeparate = load_from_driver<PFNGLBLENDFUNCSEPARATEPROC>("glBlendFuncSeparate");
         }
     };
 }
