@@ -14,12 +14,16 @@ namespace graphics::opengl
     public:
         void create() noexcept override
         {
+            assert(_handle == 0);
+
             glCreateTextures(texture_2d, 1, &_handle);
         }
 
-        void destroy() const noexcept override
+        void destroy() noexcept override
         {
-            glDeleteTextures(1, &_handle);
+             glDeleteTextures(1, &_handle);
+
+            _handle = 0;
         }
 
         void bind(const GLuint unit) const noexcept

@@ -13,12 +13,16 @@ namespace graphics::opengl
     public:
         void create() noexcept override
         {
+            assert(_handle == 0);
+
             glCreateSamplers(1, &_handle);
         }
 
-        void destroy() const noexcept override
+        void destroy() noexcept override
         {
-            glDeleteSamplers(1, &_handle);
+             glDeleteSamplers(1, &_handle);
+
+            _handle = 0;
         }
 
         void filter(const sampler_filter min, const sampler_filter mag) const noexcept

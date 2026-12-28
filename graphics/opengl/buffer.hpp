@@ -12,12 +12,16 @@ namespace graphics::opengl
     public:
         void create() noexcept override
         {
+            assert(_handle == 0);
+
             glCreateBuffers(1, &_handle);
         }
 
-        void destroy() const noexcept override
+        void destroy() noexcept override
         {
-            glDeleteBuffers(1, &_handle);
+             glDeleteBuffers(1, &_handle);
+
+            _handle = 0;
         }
 
         void allocate(const GLintptr size, const buffer_flags flags) const

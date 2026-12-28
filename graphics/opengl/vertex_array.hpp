@@ -14,12 +14,16 @@ namespace graphics::opengl
     public:
         void create() noexcept override
         {
+            assert(_handle == 0);
+
             glCreateVertexArrays(1, &_handle);
         }
 
-        void destroy() const noexcept override
+        void destroy() noexcept override
         {
-            glDeleteVertexArrays(1, &_handle);
+             glDeleteVertexArrays(1, &_handle);
+
+            _handle = 0;
         }
 
         void attach_vertices_buffer(const Buffer& buffer, const GLint stride) const

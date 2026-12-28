@@ -10,8 +10,8 @@ namespace graphics::opengl
         Object(const Object&)            = delete;
         Object& operator=(const Object&) = delete;
 
-        virtual void  create()       noexcept = 0;
-        virtual void destroy() const noexcept = 0;
+        virtual void  create() noexcept = 0;
+        virtual void destroy() noexcept = 0;
 
         [[nodiscard]] GLuint handle() const noexcept
         {
@@ -20,7 +20,11 @@ namespace graphics::opengl
 
     protected:
          Object() = default;
-        ~Object() = default;
+        ~Object()
+        {
+            // INFO not while an exception is on its way: an owner whose constructor throws can't destroy what it made.
+            assert(_handle == 0 || std::uncaught_exceptions() > 0);
+        }
 
         GLuint _handle { };
     };
