@@ -13,9 +13,9 @@
 
 namespace graphics::opengl
 {
-    template <typename type>
-    concept function_pointer = std::is_pointer_v<type> &&
-                               std::is_function_v<std::remove_pointer_t<type>>;
+    template <typename T>
+    concept function_pointer = std::is_pointer_v<T> &&
+                               std::is_function_v<std::remove_pointer_t<T>>;
     class Functions
     {
     public:
@@ -52,26 +52,26 @@ namespace graphics::opengl
         Functions() = delete;
 
     private:
-        template <function_pointer function>
-        [[nodiscard]] static function load_from_dll(const HMODULE handle, const char* name)
+        template <function_pointer T>
+        [[nodiscard]] static T load_from_dll(const HMODULE handle, const char* name)
         {
             if (const auto address = GetProcAddress(handle, name); address != nullptr)
             {
-                return reinterpret_cast<function>(address);
+                return reinterpret_cast<T>(address);
             }
 
             throw std::runtime_error(std::format("failed to load function {} from dll", name));
         }
 
-        template <function_pointer function>
-        [[nodiscard]] static function load_from_driver(const char* name)
+        template <function_pointer T>
+        [[nodiscard]] static T load_from_driver(const char* name)
         {
             const auto address = wglGetProcAddress(name);
 
             // INFO some drivers return 1, 2, 3 or -1 instead of nullptr for a missing function.
             if (const auto value = reinterpret_cast<std::intptr_t>(address); value < -1 || value > 3)
             {
-                return reinterpret_cast<function>(address);
+                return reinterpret_cast<T>(address);
             }
 
             throw std::runtime_error(std::format("failed to load function {} from driver", name));

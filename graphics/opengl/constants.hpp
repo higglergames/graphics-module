@@ -4,38 +4,29 @@
 
 namespace graphics::opengl
 {
-    inline constexpr GLenum GL_UNSIGNED_INT                    = 0x1405;
-    inline constexpr GLenum GL_FLOAT                           = 0x1406;
+    inline constexpr GLenum GL_UNSIGNED_INT             = 0x1405;
+    inline constexpr GLenum GL_FLOAT                    = 0x1406;
 
-    inline constexpr GLenum GL_SAMPLES                         = 0x80A9;
-    inline constexpr GLenum GL_CONTEXT_FLAGS                   = 0x821E;
-    inline constexpr GLenum GL_UNIFORM_BUFFER_OFFSET_ALIGNMENT = 0x8A34;
+    inline constexpr GLenum GL_SAMPLES                  = 0x80A9;
 
-    inline constexpr GLenum GL_MAX_TEXTURE_SIZE                = 0x0D33;
-    inline constexpr GLenum GL_MAX_RENDERBUFFER_SIZE           = 0x84E8;
-    inline constexpr GLenum GL_MAX_SAMPLES                     = 0x8D57;
+    inline constexpr GLenum GL_DEBUG_OUTPUT             = 0x92E0;
+    inline constexpr GLenum GL_DEBUG_OUTPUT_SYNCHRONOUS = 0x8242;
+    inline constexpr GLenum GL_FRAMEBUFFER_SRGB         = 0x8DB9;
+    inline constexpr GLenum GL_DEPTH_TEST               = 0x0B71;
+    inline constexpr GLenum GL_CULL_FACE                = 0x0B44;
+    inline constexpr GLenum GL_BLEND                    = 0x0BE2;
 
-    inline constexpr GLenum GL_DEBUG_OUTPUT                    = 0x92E0;
-    inline constexpr GLenum GL_DEBUG_OUTPUT_SYNCHRONOUS        = 0x8242;
-    inline constexpr GLenum GL_FRAMEBUFFER_SRGB                = 0x8DB9;
-    inline constexpr GLenum GL_DEPTH_TEST                      = 0x0B71;
-    inline constexpr GLenum GL_CULL_FACE                       = 0x0B44;
-    inline constexpr GLenum GL_BLEND                           = 0x0BE2;
+    inline constexpr GLenum GL_R8                       = 0x8229;
+    inline constexpr GLenum GL_RGB8                     = 0x8051;
+    inline constexpr GLenum GL_RGBA8                    = 0x8058;
+    inline constexpr GLenum GL_RGBA16F                  = 0x881A;
+    inline constexpr GLenum GL_SRGB8                    = 0x8C41;
+    inline constexpr GLenum GL_SRGB8_ALPHA8             = 0x8C43;
+    inline constexpr GLenum GL_DEPTH_COMPONENT24        = 0x81A6;
+    inline constexpr GLenum GL_DEPTH_COMPONENT32F       = 0x8CAC;
+    inline constexpr GLenum GL_DEPTH24_STENCIL8         = 0x88F0;
 
-    // TODO this needs to be part of an enum
-    inline constexpr GLenum GL_TEXTURE_2D                      = 0x0DE1;
-
-    inline constexpr GLenum GL_R8                              = 0x8229;
-    inline constexpr GLenum GL_RGB8                            = 0x8051;
-    inline constexpr GLenum GL_RGBA8                           = 0x8058;
-    inline constexpr GLenum GL_RGBA16F                         = 0x881A;
-    inline constexpr GLenum GL_SRGB8                           = 0x8C41;
-    inline constexpr GLenum GL_SRGB8_ALPHA8                    = 0x8C43;
-    inline constexpr GLenum GL_DEPTH_COMPONENT24               = 0x81A6;
-    inline constexpr GLenum GL_DEPTH_COMPONENT32F              = 0x8CAC;
-    inline constexpr GLenum GL_DEPTH24_STENCIL8                = 0x88F0;
-
-    inline constexpr GLenum GL_UNPACK_ALIGNMENT                = 0x0CF5;
+    inline constexpr GLenum GL_UNPACK_ALIGNMENT         = 0x0CF5;
 
     inline constexpr GLboolean GL_FALSE = 0;
     inline constexpr GLboolean GL_TRUE  = 1;

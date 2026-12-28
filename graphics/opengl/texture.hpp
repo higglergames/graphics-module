@@ -2,6 +2,7 @@
 
 #include "object.hpp"
 
+#include "texture_constants.hpp"
 #include "texture_enums.hpp"
 #include "texture_functions.hpp"
 
@@ -13,8 +14,7 @@ namespace graphics::opengl
     public:
         void create() noexcept override
         {
-            // TODO this needs to come from a member - maybe some member from the Object (extra, info, meta, something)
-            glCreateTextures(GL_TEXTURE_2D, 1, &_handle);
+            glCreateTextures(texture_2d, 1, &_handle);
         }
 
         void destroy() const noexcept override
@@ -26,5 +26,25 @@ namespace graphics::opengl
         {
             glBindTextureUnit(unit, _handle);
         }
+
+        [[nodiscard]] GLint width() const noexcept
+        {
+            return _width;
+        }
+
+        [[nodiscard]] GLint height() const noexcept
+        {
+            return _height;
+        }
+
+        [[nodiscard]] texture_format format() const noexcept
+        {
+            return _format;
+        }
+
+    protected: // TODO private again when allocate moves here
+        GLint          _width  { };
+        GLint          _height { };
+        texture_format _format { };
     };
 }
