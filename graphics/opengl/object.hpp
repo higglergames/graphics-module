@@ -1,14 +1,9 @@
 #pragma once
 
-#include "constants_types.hpp"
-
 namespace graphics::opengl
 {
     class Object
     {
-        virtual void  create_handle() noexcept = 0;
-        virtual void destroy_handle() noexcept = 0;
-
     public:
         void create() noexcept
         {
@@ -22,7 +17,7 @@ namespace graphics::opengl
             _handle = 0;
         }
 
-        [[nodiscard]] GLuint handle() const noexcept
+        [[nodiscard]] std::uint32_t handle() const noexcept
         {
             return _handle;
         }
@@ -30,13 +25,14 @@ namespace graphics::opengl
         Object(const Object&) = delete;
         Object& operator=(const Object&) = delete;
 
+    private:
+        virtual void  create_handle() noexcept = 0;
+        virtual void destroy_handle() const noexcept = 0;
+
     protected:
          Object() = default;
-        ~Object()
-        {
-            assert(_handle == 0);
-        }
+        ~Object() { assert(_handle == 0); }
 
-        GLuint _handle { };
+        std::uint32_t _handle { };
     };
 }

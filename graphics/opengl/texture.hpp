@@ -13,20 +13,10 @@ namespace graphics::opengl
 {
     class Texture final : public Object
     {
-        void create_handle() noexcept override
-        {
-            glCreateTextures(texture_2d, 1, &_handle);
-        }
-
-        void destroy_handle() noexcept override
-        {
-            glDeleteTextures(1, &_handle);
-        }
-
     public:
-        void allocate(const GLint width, const GLint height, const texture_format format, const pixel_format layout, const GLint levels) noexcept
+        void allocate(const std::int32_t width, const std::int32_t height, const texture_format format, const pixel_format layout, const std::int32_t levels) noexcept
         {
-            assert(width > 0 && height > 0);
+            assert(width > 0 && height > 0);  // TODO maybe this should be part of the Context
             assert(std::max(width, height) <= Context::query(context_state::max_texture_size));
 
             glTextureStorage2D(_handle, levels, std::to_underlying(format), width, height);
@@ -58,17 +48,17 @@ namespace graphics::opengl
             }
         }
 
-        void bind(const GLuint unit) const noexcept
+        void bind(const std::uint32_t unit) const noexcept
         {
             glBindTextureUnit(unit, _handle);
         }
 
-        [[nodiscard]] GLint width() const noexcept
+        [[nodiscard]] std::int32_t width() const noexcept
         {
             return _width;
         }
 
-        [[nodiscard]] GLint height() const noexcept
+        [[nodiscard]] std::int32_t height() const noexcept
         {
             return _height;
         }
@@ -79,8 +69,18 @@ namespace graphics::opengl
         }
 
     private:
-        GLint          _width  { };
-        GLint          _height { };
+        void create_handle() noexcept override
+        {
+            glCreateTextures(texture_2d, 1, &_handle);
+        }
+
+        void destroy_handle() const noexcept override
+        {
+            glDeleteTextures(1, &_handle);
+        }
+
+        std::int32_t   _width  { };
+        std::int32_t   _height { };
         texture_format _format { };
         pixel_format   _layout { };
     };

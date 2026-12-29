@@ -10,16 +10,6 @@ namespace graphics::opengl
 {
     class Sampler final : public Object
     {
-        void create_handle() noexcept override
-        {
-            glCreateSamplers(1, &_handle);
-        }
-
-        void destroy_handle() noexcept override
-        {
-            glDeleteSamplers(1, &_handle);
-        }
-
     public:
         void filter(const sampler_filter min, const sampler_filter mag) const noexcept
         {
@@ -44,6 +34,17 @@ namespace graphics::opengl
         void bind(const GLuint unit) const noexcept
         {
             glBindSampler(unit, _handle);
+        }
+
+    private:
+        void create_handle() noexcept override
+        {
+            glCreateSamplers(1, &_handle);
+        }
+
+        void destroy_handle() const noexcept override
+        {
+            glDeleteSamplers(1, &_handle);
         }
     };
 }

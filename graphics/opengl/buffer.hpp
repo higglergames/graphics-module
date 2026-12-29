@@ -9,16 +9,6 @@ namespace graphics::opengl
 {
     class Buffer final : public Object
     {
-        void create_handle() noexcept override
-        {
-            glCreateBuffers(1, &_handle);
-        }
-
-        void destroy_handle() noexcept override
-        {
-            glDeleteBuffers(1, &_handle);
-        }
-
     public:
         void allocate(const GLintptr size, const buffer_flags flags) const
         {
@@ -43,6 +33,17 @@ namespace graphics::opengl
         void bind(const buffer_target target, const GLuint binding, const GLintptr offset, const GLintptr size) const
         {
             glBindBufferRange(std::to_underlying(target), binding, _handle, offset, size);
+        }
+
+    private:
+        void create_handle() noexcept override
+        {
+            glCreateBuffers(1, &_handle);
+        }
+
+        void destroy_handle() const noexcept override
+        {
+            glDeleteBuffers(1, &_handle);
         }
     };
 }

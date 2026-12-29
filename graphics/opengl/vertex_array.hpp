@@ -11,16 +11,6 @@ namespace graphics::opengl
 {
     class VertexArray final : public Object
     {
-        void create_handle() noexcept override
-        {
-            glCreateVertexArrays(1, &_handle);
-        }
-
-        void destroy_handle() noexcept override
-        {
-            glDeleteVertexArrays(1, &_handle);
-        }
-
     public:
         void attach_vertices_buffer(const Buffer& buffer, const GLint stride) const
         {
@@ -55,6 +45,16 @@ namespace graphics::opengl
         }
 
     private:
+        void create_handle() noexcept override
+        {
+            glCreateVertexArrays(1, &_handle);
+        }
+
+        void destroy_handle() const noexcept override
+        {
+            glDeleteVertexArrays(1, &_handle);
+        }
+
         static constexpr GLuint default_binding = 0;
     };
 }
