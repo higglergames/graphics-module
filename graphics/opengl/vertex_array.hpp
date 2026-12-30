@@ -14,16 +14,22 @@ namespace graphics::opengl
     public:
         void attach_vertices_buffer(const Buffer& buffer, const GLint stride) const
         {
+            assert(_handle != 0 && buffer.handle() != 0);
+
             glVertexArrayVertexBuffer(_handle, default_binding, buffer.handle(), 0, stride);
         }
 
         void attach_elements_buffer(const Buffer& buffer) const
         {
+            assert(_handle != 0 && buffer.handle() != 0);
+
             glVertexArrayElementBuffer(_handle, buffer.handle());
         }
 
         void add_attribute(const vertex_array_attribute& attribute) const
         {
+            assert(_handle != 0);
+
             switch (attribute.type)
             {
                 case GL_FLOAT:
@@ -41,6 +47,8 @@ namespace graphics::opengl
 
         void bind() const noexcept
         {
+            assert(_handle != 0);
+
             glBindVertexArray(_handle);
         }
 

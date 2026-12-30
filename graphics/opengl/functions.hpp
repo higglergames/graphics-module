@@ -6,8 +6,14 @@
 #include "sampler_functions.hpp"
 #include "texture_functions.hpp"
 
+#include "framebuffer_functions.hpp"
+#include "renderbuffer_functions.hpp"
+
 #include "commands_functions.hpp"
 #include "pipeline_functions.hpp"
+
+#include "shader_program_functions.hpp"
+#include "shader_stage_functions.hpp"
 
 #include "context_functions.hpp"
 
@@ -27,8 +33,14 @@ namespace graphics::opengl
             load_buffer_functions();
             load_vertex_array_functions();
 
+            load_framebuffer_functions();
+            load_renderbuffer_functions();
+
             load_sampler_functions();
             load_texture_functions();
+
+            load_shader_stage_functions();
+            load_shader_program_functions();
 
             const auto opengl32 = GetModuleHandleW(L"opengl32.dll");
 
@@ -112,6 +124,32 @@ namespace graphics::opengl
             glSamplerParameteri = load_from_driver<PFNGLSAMPLERPARAMETERIPROC>("glSamplerParameteri");
 
             glBindSampler       = load_from_driver<PFNGLBINDSAMPLERPROC>("glBindSampler");
+        }
+
+        static void load_renderbuffer_functions()
+        {
+            glCreateRenderbuffers = load_from_driver<PFNGLCREATERENDERBUFFERSPROC>("glCreateRenderbuffers");
+            glDeleteRenderbuffers = load_from_driver<PFNGLDELETERENDERBUFFERSPROC>("glDeleteRenderbuffers");
+
+            glNamedRenderbufferStorageMultisample = load_from_driver<PFNGLNAMEDRENDERBUFFERSTORAGEMULTISAMPLEPROC>("glNamedRenderbufferStorageMultisample");
+        }
+
+        static void load_framebuffer_functions()
+        {
+            glCreateFramebuffers = load_from_driver<PFNGLCREATEFRAMEBUFFERSPROC>("glCreateFramebuffers");
+            glDeleteFramebuffers = load_from_driver<PFNGLDELETEFRAMEBUFFERSPROC>("glDeleteFramebuffers");
+        }
+
+        static void load_shader_stage_functions()
+        {
+            glCreateShader = load_from_driver<PFNGLCREATESHADERPROC>("glCreateShader");
+            glDeleteShader = load_from_driver<PFNGLDELETESHADERPROC>("glDeleteShader");
+        }
+
+        static void load_shader_program_functions()
+        {
+            glCreateProgram = load_from_driver<PFNGLCREATEPROGRAMPROC>("glCreateProgram");
+            glDeleteProgram = load_from_driver<PFNGLDELETEPROGRAMPROC>("glDeleteProgram");
         }
 
         static void load_commands_functions(const HMODULE handle)

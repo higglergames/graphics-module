@@ -14,10 +14,12 @@ namespace graphics::opengl
     class Texture final : public Object
     {
     public:
+        // TODO move the pixel_format into the upload
         void allocate(const std::int32_t width, const std::int32_t height, const texture_format format, const pixel_format layout, const std::int32_t levels) noexcept
         {
-            assert(width > 0 && height > 0);  // TODO maybe this should be part of the Context
-            assert(std::max(width, height) <= Context::query(context_state::max_texture_size));
+            assert(_handle != 0);
+            assert(width > 0 && height > 0 && levels > 0);
+            assert(std::max(width, height) <= Context::query(context_state::max_texture_size)); // TODO maybe this should be part of the Context
 
             glTextureStorage2D(_handle, levels, std::to_underlying(format), width, height);
 
@@ -29,6 +31,7 @@ namespace graphics::opengl
 
         void upload(const std::span<const std::byte> pixels) const
         {
+            assert(_handle != 0);
             assert(_layout != pixel_format::none);
 
             const std::size_t channels = _layout == pixel_format::red ? 1 : _layout == pixel_format::rgb ? 3 : 4;
@@ -50,6 +53,8 @@ namespace graphics::opengl
 
         void bind(const std::uint32_t unit) const noexcept
         {
+            assert(_handle != 0);
+
             glBindTextureUnit(unit, _handle);
         }
 
@@ -71,7 +76,12 @@ namespace graphics::opengl
     private:
         void create_handle() noexcept override
         {
-            glCreateTextures(texture_2d, 1, &_handle);
+             glCreateTextures(texture_2d, 1, &_handle);
+
+            _width  = 0;
+            _height = 0;
+            _format = { };
+            _layout = pixel_format::none;
         }
 
         void destroy_handle() const noexcept override

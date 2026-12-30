@@ -8,7 +8,7 @@ namespace graphics::opengl
         void create() noexcept
         {
             assert(_handle == 0);
-            create_handle();
+            create_handle(); assert(_handle != 0);
         }
 
         void destroy() noexcept
