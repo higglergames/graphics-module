@@ -7,6 +7,7 @@
 
 namespace graphics::opengl
 {
+    // TODO lets maybe change this approach to be able to just use shaderStage? or find a better solution
     template <shader_stage_type T>
     class ShaderStage final : public Object
     {
