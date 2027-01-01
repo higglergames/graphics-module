@@ -19,7 +19,7 @@ namespace graphics::opengl
         {
             assert(_handle != 0);
             assert(width > 0 && height > 0 && levels > 0);
-            assert(std::max(width, height) <= Context::query(context_state::max_texture_size)); // TODO maybe this should be part of the Context
+            assert(std::max(width, height) <= Context::max_texture_size());
 
             glTextureStorage2D(_handle, levels, std::to_underlying(format), width, height);
 

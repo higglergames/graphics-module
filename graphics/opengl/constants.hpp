@@ -59,9 +59,6 @@ namespace graphics::opengl
     inline constexpr GLenum GL_DEBUG_TYPE_PUSH_GROUP                     = 0x8269;
     inline constexpr GLenum GL_DEBUG_TYPE_POP_GROUP                      = 0x826A;
     inline constexpr GLenum GL_DEBUG_SEVERITY_NOTIFICATION               = 0x826B;
-    inline constexpr GLenum GL_COMPILE_STATUS                            = 0x8B81;
-    inline constexpr GLenum GL_LINK_STATUS                               = 0x8B82;
-    inline constexpr GLenum GL_INFO_LOG_LENGTH                           = 0x8B84;
     inline constexpr GLenum GL_FRAMEBUFFER_COMPLETE                      = 0x8CD5;
     inline constexpr GLenum GL_FRAMEBUFFER_INCOMPLETE_ATTACHMENT         = 0x8CD6;
     inline constexpr GLenum GL_FRAMEBUFFER_INCOMPLETE_MISSING_ATTACHMENT = 0x8CD7;

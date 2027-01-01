@@ -11,21 +11,36 @@ namespace graphics::opengl
     class Renderbuffer final : public Object
     {
     public:
+        // TODO make something like image_settings? that can be used as well for the texture? in core? later for vulkan as well?
+        void allocate(const GLint width, const GLint height, const texture_format format)
+        {
+            assert(_handle != 0);
+            assert(width > 0 && height > 0);
+
+            if (const auto max_size = Context::max_renderbuffer_size(); width > max_size || height > max_size)
+            {
+                throw std::runtime_error(std::format("renderbuffer can't be {} x {}: the graphics driver allows up to {} on a side", width, height, max_size));
+            }
+
+            glNamedRenderbufferStorage(_handle, std::to_underlying(format), width, height);
+
+            _width  = width;
+            _height = height;
+            _format = format;
+        }
+
+        // TODO make something like image_settings? that can be used as well for the texture? in core? later for vulkan as well?
         void allocate(const GLint width, const GLint height, const texture_format format, const GLint samples)
         {
             assert(_handle != 0);
+            assert(width > 0 && height > 0 && samples > 0);
 
-            if (width <= 0 || height <= 0 || samples <= 0)
+            const auto max_size    = Context::max_renderbuffer_size();
+            const auto max_samples = Context::max_samples();
+
+            if (width > max_size || height > max_size || samples > max_samples)
             {
-                throw std::runtime_error(std::format("A renderbuffer can't be {} x {} with {} samples", width, height, samples));
-            }
-
-            const auto maximum_size    = Context::query(context_state::max_renderbuffer_size); // TODO cache this variable directly into the Context class
-            const auto maximum_samples = Context::query(context_state::max_samples); // TODO cache this variable directly into the Context class
-
-            if (width > maximum_size || height > maximum_size || samples > maximum_samples)
-            {
-                throw std::runtime_error(std::format("renderbuffer can't be {} x {} with {} samples: the graphics driver allows up to {} on a side and {} samples", width, height, samples, maximum_size, maximum_samples));
+                throw std::runtime_error(std::format("renderbuffer can't be {} x {} with {} samples: the graphics driver allows up to {} on a side and {} samples", width, height, samples, max_size, max_samples));
             }
 
             glNamedRenderbufferStorageMultisample(_handle, samples > 1 ? samples : 0, std::to_underlying(format), width, height);

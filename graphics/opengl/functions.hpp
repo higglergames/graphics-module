@@ -131,6 +131,7 @@ namespace graphics::opengl
             glCreateRenderbuffers = load_from_driver<PFNGLCREATERENDERBUFFERSPROC>("glCreateRenderbuffers");
             glDeleteRenderbuffers = load_from_driver<PFNGLDELETERENDERBUFFERSPROC>("glDeleteRenderbuffers");
 
+            glNamedRenderbufferStorage            = load_from_driver<PFNGLNAMEDRENDERBUFFERSTORAGEPROC>("glNamedRenderbufferStorage");
             glNamedRenderbufferStorageMultisample = load_from_driver<PFNGLNAMEDRENDERBUFFERSTORAGEMULTISAMPLEPROC>("glNamedRenderbufferStorageMultisample");
         }
 
@@ -142,14 +143,23 @@ namespace graphics::opengl
 
         static void load_shader_stage_functions()
         {
-            glCreateShader = load_from_driver<PFNGLCREATESHADERPROC>("glCreateShader");
-            glDeleteShader = load_from_driver<PFNGLDELETESHADERPROC>("glDeleteShader");
+            glCreateShader  = load_from_driver<PFNGLCREATESHADERPROC>("glCreateShader");
+            glDeleteShader  = load_from_driver<PFNGLDELETESHADERPROC>("glDeleteShader");
+
+            glShaderSource  = load_from_driver<PFNGLSHADERSOURCEPROC>("glShaderSource");
+            glCompileShader = load_from_driver<PFNGLCOMPILESHADERPROC>("glCompileShader");
         }
 
         static void load_shader_program_functions()
         {
             glCreateProgram = load_from_driver<PFNGLCREATEPROGRAMPROC>("glCreateProgram");
             glDeleteProgram = load_from_driver<PFNGLDELETEPROGRAMPROC>("glDeleteProgram");
+
+            glAttachShader  = load_from_driver<PFNGLATTACHSHADERPROC>("glAttachShader");
+            glDetachShader  = load_from_driver<PFNGLDETACHSHADERPROC>("glDetachShader");
+
+            glLinkProgram   = load_from_driver<PFNGLLINKPROGRAMPROC>("glLinkProgram");
+            glUseProgram    = load_from_driver<PFNGLUSEPROGRAMPROC>("glUseProgram");
         }
 
         static void load_commands_functions(const HMODULE handle)

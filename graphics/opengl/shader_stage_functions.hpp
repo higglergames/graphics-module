@@ -9,4 +9,10 @@ namespace graphics::opengl
 
     using PFNGLDELETESHADERPROC = void(APIENTRY*)(GLuint shader);
     inline PFNGLDELETESHADERPROC glDeleteShader;
+
+    using PFNGLSHADERSOURCEPROC = void(APIENTRY*)(GLuint shader, GLint count, const GLchar* const* sources, const GLint* lengths);
+    inline PFNGLSHADERSOURCEPROC glShaderSource;
+
+    using PFNGLCOMPILESHADERPROC = void(APIENTRY*)(GLuint shader);
+    inline PFNGLCOMPILESHADERPROC glCompileShader;
 }
